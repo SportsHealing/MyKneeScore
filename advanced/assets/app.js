@@ -328,7 +328,7 @@
     }
     // Auto-advance only when one click completes the question, as before
     function autoAdvance(q) {
-      return !q.type && !q.detail;
+      return (!q.type || q.type === "scale") && !q.detail;
     }
     function allAnswered() {
       return questions.every(isAnswered);
@@ -387,6 +387,16 @@
           '<input type="number" id="' + name + '-pct" min="0" max="100" step="1" inputmode="numeric" value="' + esc(pv) + '" data-percent><span class="pct-unit">%</span></div>' +
           '<div class="pct-ends"><span>' + esc(q.lowLabel || "0") + '</span><span>' + esc(q.highLabel || "100") + '</span></div>' +
           '</div>';
+      } else if (q.type === "scale") {
+        // 0 to 10 in one row (SK15), as on the old SK11 page
+        var n = q.options.length;
+        html += '<div class="scale q-scale" role="radiogroup" aria-label="' + esc(q.text) + '" style="--n:' + n + '">';
+        q.options.forEach(function (o, k) {
+          var id = name + "-" + k;
+          html += '<input type="radio" name="' + name + '" id="' + id + '" value="' + esc(o.value) + '"' + (answers[q.id] === o.value ? " checked" : "") + '>' +
+            '<label for="' + id + '" aria-label="' + esc(o.label) + '">' + esc(o.value) + '</label>';
+        });
+        html += '</div><div class="scale-ends q-scale" style="--n:' + n + '"><span>' + esc(q.lowLabel || "Worst") + '</span><span>' + esc(q.highLabel || "Best") + '</span></div>';
       } else if (q.type === "fields") {
         html += '<div class="q-fields">';
         q.fields.forEach(function (f) {
