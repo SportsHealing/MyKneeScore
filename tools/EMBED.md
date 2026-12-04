@@ -12,7 +12,7 @@ Every questionnaire on mykneescore.com has its own link. Use these to share a te
 | **Test** | Opens the questionnaire straight away. Use this to share. The address bar shows this link while someone takes the test. |
 | **Embed** | The questionnaire only. No menu, footer or Exit button. Use this inside an iFrame. |
 
-SK11 and PK7 are calculators shown on the page itself, so their Page and Test links are the same.
+SK11 is a calculator shown on the page itself, so its Page and Test links are the same. PK7 was removed on 2026-12-04. Its old address forwards to the Advanced scores page.
 
 ## How to embed a test on a sister site
 
@@ -58,7 +58,6 @@ Old FK43 links (page, `#quiz` and `?embed=1`) forward to FK21 automatically, so 
 | NPI: Norwich Patellar Instability Score | https://mykneescore.com/advanced/norwich-pis.html | https://mykneescore.com/advanced/norwich-pis.html#quiz | https://mykneescore.com/advanced/norwich-pis.html?embed=1 |
 | Pedi-IKDC: Pediatric IKDC Subjective Knee Evaluation Form | https://mykneescore.com/advanced/pedi-ikdc.html | https://mykneescore.com/advanced/pedi-ikdc.html#quiz | https://mykneescore.com/advanced/pedi-ikdc.html?embed=1 |
 | Pedi-SKV: Pediatric Simple Knee Value | https://mykneescore.com/advanced/pedi-skv.html | https://mykneescore.com/advanced/pedi-skv.html#quiz | https://mykneescore.com/advanced/pedi-skv.html?embed=1 |
-| PK7: mykneescore Pro Knee - PK7 | https://mykneescore.com/advanced/pk7.html | https://mykneescore.com/advanced/pk7.html | https://mykneescore.com/advanced/pk7.html?embed=1 |
 | SANE: Single Assessment Numeric Evaluation | https://mykneescore.com/advanced/sane.html | https://mykneescore.com/advanced/sane.html#quiz | https://mykneescore.com/advanced/sane.html?embed=1 |
 | SK11: mykneescore Short Knee - SK11 | https://mykneescore.com/advanced/sk11.html | https://mykneescore.com/advanced/sk11.html | https://mykneescore.com/advanced/sk11.html?embed=1 |
 | Tegner: Tegner Activity Scale | https://mykneescore.com/advanced/tegner.html | https://mykneescore.com/advanced/tegner.html#quiz | https://mykneescore.com/advanced/tegner.html?embed=1 |

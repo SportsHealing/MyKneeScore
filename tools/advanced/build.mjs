@@ -21,7 +21,7 @@ const EXCLUDED = {
 };
 
 // Scores with their own dedicated calculator on the research site (Tools page)
-const DEDICATED = { sk11: "sk11", pk7: "pk7" };
+const DEDICATED = { sk11: "sk11" };
 
 // Friendlier file names where the research id differs from the public name
 const SLUGS = { ks6: "ks5" };
@@ -31,8 +31,12 @@ const SLUGS = { ks6: "ks5" };
 // link (#h=...) are dropped, because the old and new scores are not comparable.
 const REDIRECTS = { fk43: "fk21" };
 
+// Scores taken off the site (owner, 2026-12-04). Their old page addresses
+// forward to the Advanced scores hub.
+const REMOVED = new Set(["pk7"]);
+
 // Our own instruments, shown in their own group on the hub
-const OWN = new Set(["sk11", "pk7", "ks6", ...LOCAL_SCORES.filter(s => !s.external).map(s => s.id)]);
+const OWN = new Set(["sk11", "ks6", ...LOCAL_SCORES.filter(s => !s.external).map(s => s.id)]);
 
 // Scores for children and teenagers: listed on paediatrics.html, not on the Advanced hub.
 // Their pages stay in advanced/ so existing links and embeds keep working.
@@ -54,7 +58,7 @@ const all = [
   ...LOCAL_SCORES.filter(l => !exported.some(s => s.id === l.id)),
 ];
 const scores = all
-  .filter(s => !EXCLUDED[s.id])
+  .filter(s => !EXCLUDED[s.id] && !REMOVED.has(s.id))
   .map(s => {
     const o = {};
     for (const k of KEEP) if (s[k] !== undefined) o[k] = s[k];
@@ -371,7 +375,7 @@ function quizShell(s) {
 }
 
 // Remove pages for scores that are no longer published (e.g. newly excluded)
-const keep = new Set(["index.html", ...scores.map(s => `${s.slug}.html`), ...Object.keys(REDIRECTS).map(f => `${f}.html`)]);
+const keep = new Set(["index.html", ...scores.map(s => `${s.slug}.html`), ...Object.keys(REDIRECTS).map(f => `${f}.html`), ...[...REMOVED].map(f => `${f}.html`)]);
 for (const f of fs.readdirSync(OUT)) {
   if (f.endsWith(".html") && !keep.has(f)) fs.unlinkSync(path.join(OUT, f));
 }
@@ -408,6 +412,35 @@ function redirectPage(to) {
 }
 for (const [from, to] of Object.entries(REDIRECTS)) {
   fs.writeFileSync(path.join(OUT, `${from}.html`), redirectPage(to));
+}
+
+// A removed score forwards to the hub. Embed mode is kept; #quiz is not, as the hub has no quiz.
+function removedPage() {
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Score no longer available | My Knee Score</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://mykneescore.com/advanced/">
+<script>
+  (function () {
+    var q = /[?&]embed=1(&|$)/.test(location.search) ? "?embed=1" : "";
+    location.replace("index.html" + q);
+  })();
+</script>
+<meta http-equiv="refresh" content="0; url=index.html">
+<link rel="stylesheet" href="assets/advanced.css">
+</head>
+<body>
+<main class="wrap"><p>This score is no longer available. <a href="index.html">Go to the Advanced scores</a>.</p></main>
+</body>
+</html>
+`;
+}
+for (const from of REMOVED) {
+  fs.writeFileSync(path.join(OUT, `${from}.html`), removedPage());
 }
 
 console.log(`Built ${scores.length} score pages from kneescore-research@${commit}. Excluded: ${Object.keys(EXCLUDED).join(", ")}`);
