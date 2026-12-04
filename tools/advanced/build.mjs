@@ -21,7 +21,7 @@ const EXCLUDED = {
 };
 
 // Scores with their own dedicated calculator on the research site (Tools page)
-const DEDICATED = { sk11: "sk11" };
+const DEDICATED = {};
 
 // Friendlier file names where the research id differs from the public name
 const SLUGS = { ks6: "ks5" };
@@ -29,14 +29,14 @@ const SLUGS = { ks6: "ks5" };
 // Old page addresses that now forward to a replacement score. Shared links,
 // iFrame embeds and #quiz links keep working. Earlier scores in a personal
 // link (#h=...) are dropped, because the old and new scores are not comparable.
-const REDIRECTS = { fk43: "fk21" };
+const REDIRECTS = { fk43: "fk21", sk11: "sk15" };
 
 // Scores taken off the site (owner, 2026-12-04). Their old page addresses
 // forward to the Advanced scores hub.
 const REMOVED = new Set(["pk7"]);
 
 // Our own instruments, shown in their own group on the hub
-const OWN = new Set(["sk11", "ks6", ...LOCAL_SCORES.filter(s => !s.external).map(s => s.id)]);
+const OWN = new Set(["ks6", ...LOCAL_SCORES.filter(s => !s.external).map(s => s.id)]);
 
 // Scores for children and teenagers: listed on paediatrics.html, not on the Advanced hub.
 // Their pages stay in advanced/ so existing links and embeds keep working.
@@ -54,8 +54,9 @@ const KEEP = [
 const exported = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
 // A local score with the same id as an exported one replaces it (Pedi-IKDC: wording from the original form)
 const all = [
-  ...exported.map(s => LOCAL_SCORES.find(l => l.id === s.id) || s),
-  ...LOCAL_SCORES.filter(l => !exported.some(s => s.id === l.id)),
+  // and `replaces` swaps one in, in the same place (SK15 for SK11)
+  ...exported.map(s => LOCAL_SCORES.find(l => l.id === s.id || l.replaces === s.id) || s),
+  ...LOCAL_SCORES.filter(l => !exported.some(s => s.id === l.id || s.id === l.replaces)),
 ];
 const scores = all
   .filter(s => !EXCLUDED[s.id] && !REMOVED.has(s.id))

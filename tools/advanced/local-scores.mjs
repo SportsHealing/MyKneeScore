@@ -246,6 +246,32 @@ const KS5_QUESTIONS = [
   { id: 5, text: "Do you have to put a pillow underneath or to the side of your knee to sleep comfortably?", options: ks5Options("Some discomfort every day", "Severe discomfort every day") },
 ];
 
+// SK15 (Short Knee 15), owner 2026-12-04: SK11 questions 1 to 10 word for word, then all 5 KS5
+// questions. SK11's own sleep question is left out. Every question counts the same: each is
+// out of 10, so the KS5 answers (0 to 4) are scaled to 0, 2.5, 5, 7.5 and 10.
+const SK11_TEXT = [
+  "How comfortable is your knee during usual activities?",
+  "How free is your knee from stiffness when first moving after rest?",
+  "How little swelling do you have after activity?",
+  "How stable does your knee feel (no giving way)?",
+  "How well can you walk long distances on level ground?",
+  "How easily can you manage stairs (one flight)?",
+  "How easily can you kneel or squat?",
+  "How free is your knee from mechanical symptoms (catching/locking)?",
+  "What is your current activity level?",
+  "Overall, how good does your knee function feel today?",
+];
+const SK15_QUESTIONS = [
+  ...SK11_TEXT.map((text, i) => ({
+    id: i + 1, type: "scale", section: "Knee function", text, lowLabel: "0 = worst", highLabel: "10 = best",
+    options: Array.from({ length: 11 }, (_, v) => ({ value: String(v), label: v + " out of 10" })),
+  })),
+  ...KS5_QUESTIONS.map((q, i) => ({
+    id: 11 + i, section: "Sleep", text: q.text,
+    options: q.options.map(o => ({ value: String(Number(o.value) * 2.5), label: o.label })),
+  })),
+];
+
 export const LOCAL_SCORES = [
   {
     id: "lk32",
@@ -287,6 +313,27 @@ export const LOCAL_SCORES = [
       { label: "Knee score", ids: FK_CORE.map(q => q.id) },
       { label: "Female health score", ids: FK_EXTRA.filter(q => q.scored !== false).map(q => q.id) },
     ],
+    ...SHARED,
+  },
+  {
+    // Replaces SK11 on the hub, in the same place. Old SK11 links forward here.
+    id: "sk15",
+    replaces: "sk11",
+    name: "SK15 (Short Knee)",
+    fullName: "mykneescore Short Knee - SK15",
+    acronym: "SK15",
+    questions: 15,
+    completionTime: "3-4 min",
+    subscales: ["Knee function", "Sleep"],
+    description: "A short 15-question knee score. Ten questions on how your knee feels and works, and five on how your knee affects your sleep. Gives one score out of 100.",
+    whatItMeasures: "Comfort, stiffness, swelling, stability, walking, stairs, kneeling or squatting, catching or locking, activity level and overall knee function, plus how your knee affects falling asleep, waking at night, turning in your sleep, morning pain or stiffness, and needing a pillow to sleep comfortably.",
+    whoItsFor: "Anyone with a knee problem who wants a quick overall score that includes sleep. Useful before and after treatment or surgery.",
+    typicalUse: "Quick clinical check, digital follow-up and tracking progress over time.",
+    strengths: ["Quick to complete (about 3 to 4 minutes)", "Covers knee function and knee-related sleep in one score", "Every question counts the same", "Free to use"],
+    limitations: ["Awaiting validation: no published reliability, validity or responsiveness data yet", "No MCID or normative data yet", "Not directly comparable with SK11 scores"],
+    scoringInterpretation: "0 = severe problems, 100 = no problems. Every question counts the same. Questions 1 to 10 are answered from 0 to 10. The five sleep answers count 0, 2.5, 5, 7.5 or 10. The total is shown out of 100. Not yet validated, so treat the result as a guide.",
+    questionSet: [...SK15_QUESTIONS, ...ABOUT_YOU],
+    parts: [{ label: "Score", ids: SK15_QUESTIONS.map(q => q.id) }],
     ...SHARED,
   },
   {
