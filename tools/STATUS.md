@@ -1,6 +1,6 @@
 # MyKneeScore: site status (master)
 
-Last updated: 2026-10-15
+Last updated: 2026-12-22
 
 This is the first file to read in any chat about mykneescore.com.
 Update it at the end of every piece of work.
@@ -61,6 +61,7 @@ Update it at the end of every piece of work.
 | Female Knee Score: FK43 replaced by the 21 question FK21, old link forwards | Live 20 Oct. Owner approved; owner confirmed Dr Gupte signed off | Done |
 | Remove "Email me a copy"; compact the Short Knee Score breakdown | Live since 21 Oct (PR #15) | Done |
 | Eyebrow label font: owner to choose Jost, Marcellus or Cormorant SC (previews sent 26 Oct). To do. | Paused 31 Oct at owner's request | Owner, then Claude |
+| Test copy of Dinis's version at test.mykneescore.com (repo `SportsHealing/Site__Health__MyKneeScore`, a fork) | Published 22 Dec. Waiting for Google sign-in setup, a saved results test, Dr Gupte's review and owner approval before any switch | Owner, Dinis, Dr Gupte |
 | Knee scan note: even border on both sides (screen and PDF, home and Advanced) | Approved 31 Oct. Going live. | Claude |
 
 ## Decisions log
@@ -143,3 +144,4 @@ Questions waiting on the owner. Resume any of these when the owner asks. Remove 
 - 2026-12-04: Owner asked to remove PK7 now and reword KS5. PK7 taken off the Advanced hub, sitemap and embed list. Its old page now forwards to the Advanced hub (`REMOVED` in `tools/advanced/build.mjs`). KS5 questions 1, 3, 4 and 5 reworded by the owner, signed off by Dr Gupte (owner). Question 2 kept. Same 5 answers and 0 to 4 scoring. Q4's last two answers now say "pain or stiffness". KS5 now set in `tools/advanced/local-scores.mjs`. House style 10/10, scoring pass, browser test 198 checks, 0 fails (PK7 checks gone).
 - 2026-12-04: PK7 removed and KS5 reworded, live in PR #33. Draft anatomy diagram kept in the branch history, not live.
 - 2026-12-04: Owner asked to replace SK11 with SK15: SK11 questions 1 to 10 word for word, then all 5 KS5 questions. SK11's own sleep question removed. Owner: every question scores the same. Built as a standard score in `tools/advanced/local-scores.mjs` (`replaces: "sk11"`). The 0 to 10 questions show as one row of buttons (new `scale` question type in `app.js`). KS5 answers count 0, 2.5, 5, 7.5 and 10, so each question is out of 10. `engine.js` not changed. Old SK11 links forward to SK15. KS5 kept on its own. Hand check: all 8s and all "Some days" gives 78. House style 10/10, scoring pass, browser test 199 checks, 0 fails. Dr Gupte signed off the questions and equal scoring (owner). Owner approved going live.
+- 2026-12-22: Hosting. mykneescore.com was already served from this repo by GitHub Pages; that has not changed. DNS is in AWS Route 53. `www` record changed from `iycgupte-lab.github.io` to `sportshealing.github.io`. Owner verified mykneescore.com in the SportsHealing organisation: keep the `_github-pages-challenge-sportshealing` TXT record. Dinis's version forked into `SportsHealing/Site__Health__MyKneeScore` and published at test.mykneescore.com (new `test` CNAME, HTTPS enforced, search engines asked not to index it). Merge there with Squash and merge, or its signature check refuses the change. Before going live: Google sign-in for the new address, check saved results still appear, replace page text naming the old address, restore `robots.txt`, Dr Gupte sign-off.
