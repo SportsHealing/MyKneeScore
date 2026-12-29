@@ -27,6 +27,7 @@ Update it at the end of every piece of work.
    - `python3 tools/checks/house-style.py`
    - `node tools/short-knee-score/verify-scoring.js`
    - `python3 -m http.server 8765` then `node tools/advanced/e2e.cjs`
+   - `node --test tools/signin/tests/*.test.mjs` (Google sign-in, against a pretend Google)
 5. Show the owner a preview. Merge only after approval.
 6. Add a line to the Progress log below.
 
@@ -155,3 +156,5 @@ Questions waiting on the owner. Resume any of these when the owner asks. Remove 
 - 2026-12-23: Fork PR 4 merged and published on test.mykneescore.com: team contact email, one credit line on Terms. Domain not switched.
 - 2026-12-29: Owner reports Dr Gupte says the test site is OK after a quick review, with a more thorough review to follow soon. Domain not switched. Owner asked about adding the Google sign-in features to mykneescan.com.
 - 2026-12-29: Owner reports Dr Gupte says the new version is OK after a quick review, with a more thorough review to follow soon. Domain not switched; owner approval for the switch not yet given.
+- 2026-12-29: Owner chose this repo, not the fork, as the long-term home. Google sign-in added on branch `claude/serene-gauss-3lbmrs`, not merged. Home page gets the sign-in card, save box, test Options and account button. New pages: `my-scores.html`, `privacy.html`, `terms.html`. Quiz script moved to `js/home-quiz.js` unchanged; scoring and question wording unchanged. Advanced and article pages unchanged. Third-party code and licences: `licences/NOTICE.txt`. Sign-in is off inside iFrame embeds.
+- 2026-12-29: Before merging: add `https://mykneescore.com` as an authorised JavaScript origin in the Google client; publish the Google app; owner to confirm "SportsHealing Ltd" is right on Privacy and Terms; IP agreement and data protection check advised first.

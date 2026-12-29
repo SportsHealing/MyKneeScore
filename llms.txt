@@ -2,7 +2,8 @@
 
 > A free knee health questionnaire at mykneescore.com. Ten questions, about five
 > minutes, and a score out of 100 with guidance on what to do next. Static HTML,
-> no backend, no accounts, nothing stored. Part of the OmKnee group alongside
+> no backend. Optional Google sign-in saves results
+> to the person's own Google Drive; nothing is stored by this site. Part of the OmKnee group alongside
 > mykneescan.com, sportshealing.com and omkneehealth.com.
 
 Last updated 4 October 2026. Scoring: Short Knee Score v2.0.
@@ -28,6 +29,8 @@ hot swollen knee, warrant prompt medical review whatever the score says.
 - [Female Knee Score](https://mykneescore.com/female-knee-score.html): why the Female Knee Score (FK21) matters for female athletes and patients, what it asks, and a link to start it.
 - [Paediatrics](https://mykneescore.com/paediatrics.html): how children's and teenagers' knees differ, and the paediatric knee scores: Pedi-IKDC and Pedi-SKV to take now, KOOS-Child and HSS Pedi-FABS coming once licensed.
 - [Advanced scores](https://mykneescore.com/advanced/index.html): a hub of published knee outcome measures, each on its own page with a working calculator, interpretation, citation and licence. Reached from the top menu and a footer link; nothing on the home page promotes it.
+
+- [Privacy](https://mykneescore.com/privacy.html) and [Terms](https://mykneescore.com/terms.html).
 
 ## The Advanced section
 

@@ -30,6 +30,9 @@ jobs:
       - name: Short Knee Score agrees with the scoring sheet
         run: node tools/short-knee-score/verify-scoring.js
 
+      - name: Sign-in and saving, against a pretend Google
+        run: node --test $(ls tools/signin/tests/*.test.mjs | grep -v ui-drive)
+
   browser:
     name: advanced section in a browser
     runs-on: ubuntu-latest
@@ -44,6 +47,12 @@ jobs:
         run: |
           npm install -g playwright@latest
           npx --yes playwright@latest install --with-deps chromium
+
+      - name: Sign-in in a browser, against a pretend Google
+        run: |
+          export NODE_PATH="$(npm root -g)"
+          node -e 'require("playwright")'
+          node --test tools/signin/tests/ui-drive.test.mjs
 
       # Server and test in one step: a process backgrounded in an earlier
       # step is not guaranteed to still be running in a later one.

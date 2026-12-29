@@ -14,11 +14,13 @@
 
 const fs = require("fs");
 const path = require("path");
-const html = fs.readFileSync(path.resolve(__dirname, "../../index.html"), "utf8");
+// The questions are in index.html; the weights are in the quiz script it loads.
+const html = fs.readFileSync(path.resolve(__dirname, "../../index.html"), "utf8") +
+  fs.readFileSync(path.resolve(__dirname, "../../js/home-quiz.js"), "utf8");
 
 // Read the live weights out of the page, so this cannot drift from what ships.
 const block = html.match(/var weights = \{([\s\S]*?)\};/);
-if (!block) { console.error("could not find the weights block in index.html"); process.exit(1); }
+if (!block) { console.error("could not find the weights block in js/home-quiz.js"); process.exit(1); }
 const W = {};
 block[1].replace(/(q\d+):\s*(\d+)/g, (_, k, v) => { W[k] = +v; });
 const keys = Object.keys(W);
@@ -27,7 +29,7 @@ const sum = keys.reduce((a, k) => a + W[k], 0);
 // Read q1's option values, which every question shares.
 const vals = [...html.matchAll(/name="q1"[^>]*value="([\d.]+)"/g)].map(m => +m[1]);
 
-console.log("weights read from index.html:", JSON.stringify(W));
+console.log("weights read from js/home-quiz.js:", JSON.stringify(W));
 console.log("weights sum to             :", sum, sum === 100 ? "(ok, x100)" : "(EXPECTED 100)");
 console.log("option values              :", vals.join(", "));
 

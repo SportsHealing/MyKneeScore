@@ -1,0 +1,200 @@
+/* My scores (js/my-scores.mjs): the person's saved Short Knee Scores from their own Google Drive. */
+.ms-panel { padding: 1.4rem; border: 1px solid #ddd8c8; border-radius: 16px; background: #fff; max-width: 40rem; }
+.ms-panel p { margin: 0 0 1rem; }
+.ms-msg { color: #45564c; min-height: 1.4em; margin-top: 1rem !important; }
+.ms-off { color: #45564c; }
+.ms-off a, .ms-who a { color: #16382d; }
+.ms-who { color: #45564c; margin-bottom: 1.6rem; }
+.ms-latest { padding: 1.4rem; border-radius: 16px; background: #16382d; color: #f3efe3; max-width: 26rem; margin-bottom: 2rem; }
+.ms-k { margin: 0; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #e8d9b0; }
+.ms-big { margin: 0.2rem 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 3.4rem; line-height: 1; }
+.ms-big small { font-size: 1rem; font-family: 'Hanken Grotesk', sans-serif; color: #e8d9b0; }
+.ms-band { margin: 0.3rem 0 0; font-weight: 600; }
+.ms-change { margin: 0.3rem 0 0; color: #e8d9b0; }
+.ms-h { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.7rem; color: #16382d; margin: 2rem 0 0.8rem; }
+.ms-chart { display: flex; align-items: flex-end; gap: 0.5rem; height: 12rem; padding: 0.8rem; border: 1px solid #ddd8c8; border-radius: 12px; background: #fff; overflow-x: auto; }
+.ms-col { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; min-width: 2.6rem; }
+.ms-col b { font-size: 0.85rem; color: #16382d; }
+.ms-col i { display: block; width: 1.6rem; border-radius: 6px 6px 0 0; margin: 0.2rem 0; }
+.ms-col span { font-size: 0.72rem; color: #45564c; white-space: nowrap; }
+.ms-good { background: #2f6b4f; } .ms-fair { background: #846833; } .ms-poor { background: #9b3d2e; }
+.ms-table { width: 100%; border-collapse: collapse; background: #fff; }
+.ms-table th, .ms-table td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #ddd8c8; }
+.ms-table th { font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; color: #45564c; }
+.ms-bars { display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 0.6rem 1.6rem; }
+.ms-bar { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 0.6rem; }
+.ms-bar .t { grid-column: 1 / -1; height: 0.45rem; border-radius: 99px; background: #e6e1d3; overflow: hidden; }
+.ms-bar .t i { display: block; height: 100%; background: #2f6b4f; }
+.ms-note { color: #45564c; margin: 1.6rem 0 1.2rem; }
+.ms-out { margin-left: 0.4rem; padding: 0.2rem 0.7rem; border: 1px solid #ddd8c8; border-radius: 99px; background: #fff; color: #16382d; font: inherit; font-size: 0.9rem; cursor: pointer; }
+.ms-out:hover { border-color: #846833; }
+.ms-h-first { margin-top: 0; }
+.ms-now { margin-bottom: 2rem; }
+.ms-facts { margin: 0 0 1.2rem; padding-left: 1.1rem; color: #45564c; line-height: 1.7; }
+.ms-facts b { color: #16382d; }
+.ms-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.ms-tabs { display: flex; flex-wrap: wrap; gap: 0.4rem; border-bottom: 1px solid #ddd8c8; margin: 0 0 1.2rem; }
+.ms-tabs [role="tab"] { padding: 0.6rem 1rem; border: 0; border-bottom: 3px solid transparent; background: none; font: inherit; color: #45564c; cursor: pointer; }
+.ms-tabs [role="tab"][aria-selected="true"] { color: #16382d; border-bottom-color: #846833; font-weight: 600; }
+.ms-tabs [role="tab"]:focus-visible { outline: 2px solid #846833; outline-offset: 2px; }
+.ms-sub { color: #45564c; margin: -0.3rem 0 1rem; }
+.ms-scroll { overflow-x: auto; margin-bottom: 1rem; }
+.ms-raw td { vertical-align: top; min-width: 7rem; }
+.ms-raw td b { display: block; }
+.ms-ans { display: block; font-size: 0.82rem; color: #45564c; }
+@media print {
+  .family-bar, header, footer, .sws-top, .ms-actions, .ms-tabs, .ms-panel, #view-raw, .a-hero .lede { display: none !important; }
+  .ms-view[hidden] { display: block !important; }
+  #view-raw[hidden] { display: none !important; }
+  .ms-latest { background: #fff !important; color: #16382d !important; border: 1px solid #16382d; }
+  .ms-k, .ms-change, .ms-big small { color: #45564c !important; }
+  body { background: #fff !important; }
+}
+/* Report of one result and the editor (Dinis, 14 Dec 2026). */
+.ms-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.ms-link { padding: 0.15rem 0.2rem; border: 0; background: none; color: #16382d; font: inherit; text-decoration: underline; text-underline-offset: 0.15em; cursor: pointer; }
+.ms-link:hover { color: #846833; }
+.ms-link:focus-visible { outline: 2px solid #846833; outline-offset: 2px; }
+.ms-row-acts { white-space: nowrap; }
+.ms-row-acts .ms-link + .ms-link { margin-left: 0.6rem; }
+.ms-latest .ms-link { color: #e8d9b0; padding-left: 0; }
+.ms-latest-go { margin: 0.6rem 0 0; }
+.ms-dialog { width: min(46rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); padding: 1.4rem; border: 1px solid #ddd8c8; border-radius: 16px; background: #faf7ef; color: #22312a; }
+.ms-dialog::backdrop { background: rgba(14, 43, 34, 0.6); }
+.ms-dialog h2 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.9rem; margin: 0 0 0.4rem; color: #16382d; }
+.ms-dialog-actions { margin-top: 1.2rem; }
+.ms-report-card { padding: 1.4rem; border-radius: 16px; background: #16382d; color: #faf7ef; text-align: center; }
+.ms-report-card h2 { color: #faf7ef; }
+.ms-report-when { margin: 0; color: #e6d5ac; }
+.ms-dial { position: relative; width: min(240px, 66vw); aspect-ratio: 2 / 1.1; margin: 0.8rem auto 0; }
+.ms-dial svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ms-dial path { fill: none; stroke-width: 11; stroke-linecap: round; }
+.ms-dial-track { stroke: rgba(250, 247, 239, 0.14); }
+.ms-dial-fill { stroke: #b58f47; stroke-dasharray: 0 200; }
+.ms-dial-num { position: absolute; inset: auto 0 0 0; margin: 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 3.6rem; font-weight: 600; line-height: 1; }
+.ms-dial-num small { display: block; font-family: 'Hanken Grotesk', sans-serif; font-size: 0.78rem; letter-spacing: 0.16em; text-transform: uppercase; color: #e6d5ac; margin-top: 0.4rem; }
+.ms-report-band { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.6rem; margin: 1rem 0 0; }
+.ms-report-advice { max-width: 34em; margin: 0.6rem auto 0; color: #f3efe3; }
+.ms-report-scan { margin: 0.6rem 0 0; color: #e6d5ac; }
+.ms-report-k { margin: 1.4rem 0 0.6rem; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #e6d5ac; }
+.ms-report-cats { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.5rem 1.4rem; text-align: left; }
+.ms-cat { display: grid; grid-template-columns: 1fr auto; gap: 0.2rem 0.5rem; font-size: 0.88rem; }
+.ms-cat b { color: #e6d5ac; }
+.ms-cat .t { grid-column: 1 / -1; height: 6px; border-radius: 99px; background: rgba(250, 247, 239, 0.16); overflow: hidden; }
+.ms-cat .t i { display: block; height: 100%; background: #b6cdbf; }
+.ms-report-h { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.4rem; color: #16382d; margin: 1.4rem 0 0.6rem; }
+.ms-field label { font-weight: 600; color: #16382d; margin-right: 0.5rem; }
+.ms-field input { font: inherit; padding: 0.35rem 0.5rem; border: 1px solid #7c8a80; border-radius: 8px; background: #fff; color: #22312a; }
+.ms-q { margin: 0 0 0.9rem; padding: 0.7rem 0.9rem; border: 1px solid #ddd8c8; border-radius: 12px; background: #fff; }
+.ms-q legend { padding: 0 0.3rem; font-weight: 600; color: #16382d; }
+.ms-q label { display: block; padding: 0.15rem 0; cursor: pointer; }
+.ms-edit-score { font-weight: 600; color: #16382d; margin: 0.6rem 0 0; }
+@media print {
+  body.ms-print-report > *:not(#msReport) { display: none !important; }
+  body.ms-print-report #msReport { position: static; display: block; width: auto; max-height: none; border: 0; padding: 0; background: #fff; }
+  body.ms-print-report .ms-dialog-actions { display: none !important; }
+  body.ms-print-report .ms-report-card { background: #fff; color: #16382d; border: 1px solid #16382d; }
+  body.ms-print-report .ms-report-card * { color: #16382d !important; }
+  body.ms-print-report .ms-dial-track { stroke: #e6e1d3; }
+  body.ms-print-report .ms-cat .t { background: #e6e1d3; } body.ms-print-report .ms-cat .t i { background: #2f6b4f; }
+}
+.ms-dialog [hidden], .ms-latest [hidden] { display: none !important; }
+.ms-dialog { margin: auto; }
+.ms-q legend { float: left; width: 100%; padding: 0; margin: 0 0 0.4rem; } .ms-q legend + label { clear: both; }
+/* The loading card (js/my-scores.mjs loading()): every step listed, each done, now or next. */
+.ms-loading { max-width: 40rem; padding: 1.6rem; border-radius: 16px; background: #16382d; color: #faf7ef; }
+.ms-loading[hidden], .ms-panel[hidden] { display: none; }
+.ms-load-eyebrow { margin: 0; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; color: #e6d5ac; }
+.ms-load-now { margin: 0.5rem 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.6rem; }
+.ms-load-hint { margin: 0.3rem 0 1rem; color: #f3efe3; }
+.ms-load-bar { width: 100%; height: 6px; appearance: none; border: 0; border-radius: 99px; background: rgba(250, 247, 239, 0.16); overflow: hidden; }
+.ms-load-bar::-webkit-progress-bar { background: rgba(250, 247, 239, 0.16); border-radius: 99px; }
+.ms-load-bar::-webkit-progress-value { background: #b58f47; border-radius: 99px; }
+.ms-load-bar::-moz-progress-bar { background: #b58f47; border-radius: 99px; }
+.ms-load-steps { margin: 1rem 0 0; padding: 0; list-style: none; }
+.ms-load-steps li { padding: 0.25rem 0 0.25rem 1.6rem; position: relative; color: rgba(250, 247, 239, 0.7); }
+.ms-load-steps li::before { content: ''; position: absolute; left: 0.2rem; top: 0.65rem; width: 0.6rem; height: 0.6rem; border-radius: 50%; border: 2px solid rgba(250, 247, 239, 0.5); }
+.ms-load-steps li[data-state="done"] { color: #e6d5ac; }
+.ms-load-steps li[data-state="done"]::before { background: #b58f47; border-color: #b58f47; }
+.ms-load-steps li[data-state="now"] { color: #faf7ef; font-weight: 600; }
+.ms-load-steps li[data-state="now"]::before { border-color: #b58f47; }
+@media (prefers-reduced-motion: no-preference) { .ms-load-steps li[data-state="now"]::before { animation: ms-pulse 1.2s ease-in-out infinite; } }
+@keyframes ms-pulse { 50% { background: #b58f47; } }
+
+
+/* My area laid out to cl-1.design's proposal (Site__Agent__Design 87f847c): the score card first, one list, the rest
+   folded. Small gold text: #7d6230 on ivory and #d4b06a on green (contrast fixes in the proposal, section 8). */
+.ms-hero { padding: clamp(1.6rem, 4vw, 2.4rem) 0; }
+.ms-hero h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
+.ms-hero .eyebrow { color: #7d6230; }
+.ms-block { padding-top: clamp(1.4rem, 3vw, 2.2rem); }
+.ms-wrap { max-width: 44rem; }
+.ms-card, .ms-loading { padding: 1.4rem 1.5rem; border-radius: 18px; background: #16382d; color: #faf7ef; max-width: none; margin: 0 0 2rem; }
+.ms-card[hidden], #msHave[hidden], #msView[hidden] { display: none; }
+.ms-card .ms-k, .ms-load-eyebrow { color: #d4b06a; margin: 0; font-size: 0.8rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.ms-card-title { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.9rem; margin: 0.4rem 0; }
+.ms-card-text { margin: 0.6rem 0 0; color: #f3efe3; }
+.ms-card-small { margin: 0.6rem 0 0; font-size: 0.88rem; color: #f3efe3; text-align: center; }
+.ms-card .btn.ms-card-go, .ms-loading .btn.ms-card-go { display: block; width: 100%; margin-top: 1.1rem; text-align: center; }
+.ms-card-links { margin: 0.8rem 0 0; text-align: center; }
+.ms-link-light, .ms-latest .ms-link { color: #faf7ef; }
+.ms-card .ms-msg { color: #f3efe3; }
+.ms-big { margin: 0.3rem 0 0; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 4rem; line-height: 1; }
+.ms-big small { font-size: 1.05rem; font-family: 'Hanken Grotesk', sans-serif; color: #f3efe3; }
+.ms-band { margin: 0.5rem 0 0; font-weight: 600; }
+.ms-who { margin: 0.2rem 0 0; color: #d4b06a; font-size: 0.92rem; }
+.ms-who[hidden] { display: none; }
+.ms-trend { margin: 1rem 0 0.2rem; }
+.ms-trend-one { margin: 0; padding: 0.7rem 0.9rem; border: 1px dashed rgba(250, 247, 239, 0.35); border-radius: 10px; color: #f3efe3; }
+.ms-trend-note { margin: 0.35rem 0 0; font-size: 0.8rem; color: #f3efe3; opacity: 0.85; }
+.ms-tr { display: block; width: 100%; height: auto; }
+.ms-tr-band0 { fill: rgba(250, 247, 239, 0.07); } .ms-tr-band1 { fill: rgba(250, 247, 239, 0.13); }
+.ms-tr-bandname { fill: rgba(250, 247, 239, 0.8); font-size: 12px; font-family: 'Hanken Grotesk', sans-serif; }
+.ms-tr-next { fill: rgba(212, 176, 106, 0.14); stroke: #d4b06a; stroke-dasharray: 3 3; stroke-width: 0.8; }
+.ms-tr-nextname { fill: #d4b06a; font-size: 12px; font-family: 'Hanken Grotesk', sans-serif; }
+.ms-tr-axis { fill: rgba(250, 247, 239, 0.85); font-size: 12px; font-family: 'Hanken Grotesk', sans-serif; }
+.ms-tr-line { fill: none; stroke: #d4b06a; stroke-width: 2; stroke-linejoin: round; }
+.ms-tr-dot { fill: #d4b06a; stroke: #16382d; stroke-width: 1.5; }
+.ms-tr-val { fill: #faf7ef; font-size: 13px; font-weight: 700; font-family: 'Hanken Grotesk', sans-serif; }
+.ms-h { margin: 0 0 0.8rem; }
+.ms-list { list-style: none; margin: 0; padding: 0; border: 1px solid #ddd8c8; border-radius: 14px; background: #fff; overflow: hidden; }
+.ms-list li + li { border-top: 1px solid #ddd8c8; }
+.ms-row { display: flex; align-items: center; gap: 0.8rem; width: 100%; padding: 0.9rem 1.1rem; border: 0; background: none; font: inherit; color: #22312a; text-align: left; cursor: pointer; }
+.ms-row:hover { background: #f6f2e6; }
+.ms-row:focus-visible { outline: 2px solid #7d6230; outline-offset: -2px; }
+.ms-row-text { flex: 1; display: flex; flex-direction: column; }
+.ms-row-text strong { color: #16382d; }
+.ms-row-sub { font-size: 0.9rem; color: #45564c; }
+.ms-row-score { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.9rem; color: #16382d; }
+.ms-row-go { color: #7d6230; font-size: 1.4rem; }
+.ms-under { margin: 0.7rem 0 1.4rem; }
+.ms-fold { border-top: 1px solid #ddd8c8; padding: 0.9rem 0; }
+.ms-fold:last-of-type { border-bottom: 1px solid #ddd8c8; }
+.ms-fold summary { cursor: pointer; font-weight: 600; color: #16382d; }
+.ms-fold summary:focus-visible { outline: 2px solid #7d6230; outline-offset: 2px; }
+.ms-fold[open] summary { margin-bottom: 0.8rem; }
+.ms-pairs { display: grid; gap: 0.7rem; }
+.ms-pair { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 0.6rem; }
+.ms-pair-name { color: #22312a; } .ms-pair-nums { color: #16382d; font-weight: 600; }
+.ms-pair-bars { grid-column: 1 / -1; display: grid; gap: 3px; }
+.ms-pair-bars .t { height: 6px; border-radius: 99px; background: #e6e1d3; overflow: hidden; }
+.ms-pair-bars .t i { display: block; height: 100%; background: #16382d; }
+.ms-pair-bars .t-before i { background: #b9c3bc; }
+.ms-data-text { margin: 0 0 0.7rem; color: #45564c; }
+.ms-data-text b { color: #16382d; }
+.ms-data-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0.4rem 0 0.8rem; }
+#msRawWrap[hidden] { display: none; }
+.ms-row-go { align-self: center; line-height: 1; }
+#msNext[hidden] { display: none; }
+.ms-wrap { margin-left: auto; margin-right: auto; }
+.ms-big, .ms-row-score, .ms-tr-val, .ms-pair-nums { font-variant-numeric: lining-nums tabular-nums; }
+/* v0.8: typed paper scores and notes. */
+#msEditPaper[hidden], #msEditMode[hidden], #msEditQs[hidden], #msEditScore[hidden], #msReportBreakdown[hidden], #msReportAnswersWrap[hidden], .ms-report-typed[hidden], #msAreas[hidden] { display: none; }
+.ms-field-note { display: grid; gap: 0.3rem; }
+.ms-field-note textarea { font: inherit; padding: 0.5rem 0.6rem; border: 1px solid #7c8a80; border-radius: 8px; background: #fff; color: #22312a; resize: vertical; }
+.ms-count { font-size: 0.85rem; color: #45564c; }
+.ms-report-typed { margin: 1rem 0 0; padding: 0.7rem 0.9rem; border: 1px dashed rgba(250, 247, 239, 0.4); border-radius: 10px; color: #f3efe3; text-align: left; }
+.ms-mode label { display: block; }
+.ms-paper-msg { margin: 0.6rem 0 0; padding: 0.6rem 0.8rem; border-left: 3px solid #7d6230; background: #f6f2e6; color: #22312a; }
+.ms-paper-msg[hidden] { display: none; }
+#msView > .ms-paper-msg { margin: 0 0 1rem; }

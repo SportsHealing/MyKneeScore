@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://www.googleapis.com https://sheets.googleapis.com https://openidconnect.googleapis.com https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>My area | My Knee Score</title>
+<meta name="description" content="Your area on My Knee Score: your saved scores from your own Google Drive, the trend, every result, the breakdown, the raw data and a report.">
+<link rel="canonical" href="https://mykneescore.com/my-scores.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Knee Score">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="My area | My Knee Score">
+<meta property="og:description" content="Your area on My Knee Score: your saved scores from your own Google Drive, the trend, every result, the breakdown, the raw data and a report.">
+<meta property="og:url" content="https://mykneescore.com/my-scores.html">
+<meta property="og:image" content="https://mykneescore.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="My Knee Score. Put a number on your knee.">
+<meta name="twitter:title" content="My area | My Knee Score">
+<meta name="twitter:description" content="Your area on My Knee Score: your saved scores from your own Google Drive, the trend, every result, the breakdown, the raw data and a report.">
+<meta name="twitter:image" content="https://mykneescore.com/og-image.png">
+<meta name="twitter:image:alt" content="My Knee Score. Put a number on your knee.">
+<meta name="twitter:card" content="summary_large_image">
+<link href="fonts/fonts.css" rel="stylesheet">
+<link href="css/pages.css" rel="stylesheet">
+<link href="css/contrast.css" rel="stylesheet">
+<link href="css/my-scores.css" rel="stylesheet">
+<link href="css/account.css" rel="stylesheet">
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="index.html">My<span>Knee</span>Score</a>
+    <nav aria-label="Main">
+      <ul id="mainMenu">
+        <li><a href="index.html#how">How it works</a></li>
+        <li><a href="female-knee-score.html">Female Knee Score</a></li>
+        <li><a href="paediatrics.html">Paediatrics</a></li>
+        <li><a href="track-progress.html">Track progress</a></li>
+        <li><a href="anatomy.html">Knee anatomy</a></li>
+        <li class="nav-adv"><a href="advanced/index.html">Advanced<span class="nav-long"> scores</span></a></li>
+        <li><a class="start-link" href="index.html#quiz">Start the test</a></li>
+      </ul>
+    </nav>
+    <div class="account-wrap"><a class="account" id="account" href="my-scores.html" aria-current="page"><svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="account-initial" id="accountInitial" hidden></span><span class="account-text" id="accountText">My area</span></a><div class="account-menu" id="accountMenu" hidden><a href="my-scores.html">My scores</a><a href="my-scores.html#profile">Your profile</a><button type="button" id="accountOut">Sign out</button></div></div>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<script src="js/menu.js"></script>
+
+<main id="top">
+
+  <section class="a-hero ms-hero">
+    <div class="wrap ms-wrap">
+      <p class="eyebrow">My area</p>
+      <h1>Your knee, over time</h1>
+    </div>
+  </section>
+
+  <section class="block ms-block">
+    <div class="wrap ms-wrap">
+      <div class="ms-loading" id="msLoading" hidden>
+        <p class="ms-load-eyebrow">Getting your scores</p>
+        <p class="ms-load-now" id="msLoadNow" role="status" aria-live="polite"></p>
+        <p class="ms-load-hint" id="msLoadHint"></p>
+        <progress class="ms-load-bar" id="msLoadBar" max="3" value="0"></progress>
+        <ol class="ms-load-steps" id="msLoadSteps" aria-hidden="true"></ol>
+        <a class="btn btn-gold ms-card-go" href="index.html#quiz">Take the test</a>
+        <p class="ms-card-small">Taking the test does not need your saved scores.</p>
+      </div>
+      <div class="ms-card ms-signin" id="msSignin">
+        <p class="ms-k">My area</p>
+        <p class="ms-card-title">Sign in to see your scores</p>
+        <p class="ms-card-text">Your results are kept in a spreadsheet in your own Google Drive and read here, in your browser. Nothing is sent to us.</p>
+        <button type="button" class="btn btn-gold ms-card-go" id="msGo">Sign in with Google</button>
+        <p class="ms-msg" id="msMsg" role="status" aria-live="polite"></p>
+      </div>
+      <p class="ms-off" id="msOff" hidden>My area needs Google sign-in, which could not load here. Open mykneescore.com in its own tab and try again. <a href="index.html#quiz">Take the test</a></p>
+
+      <div id="msView" hidden>
+        <p class="ms-paper-msg" id="msPaperMsg" role="status" hidden></p>
+        <div class="ms-card" id="msEmpty" hidden>
+          <p class="ms-k">My area</p>
+          <p class="ms-card-title">No scores yet</p>
+          <p class="ms-card-text">Your first test takes about three minutes. Or add a score you had before.</p>
+          <a class="btn btn-gold ms-card-go" href="index.html#quiz">Take the test</a>
+          <p class="ms-card-links"><button type="button" class="ms-link ms-link-light" id="msAddEmpty">Add a score from before</button></p>
+        </div>
+
+        <div id="msHave" hidden>
+          <div class="ms-card" id="msLatest">
+            <p class="ms-k" id="msLatestWhen">Latest score</p>
+            <p class="ms-big"><span id="msScore"></span><small> out of 100</small></p>
+            <p class="ms-band"><span id="msBand"></span><span id="msChange"></span></p>
+            <p class="ms-who" id="msWho" hidden></p>
+            <div class="ms-trend" id="msTrend"></div>
+            <p class="ms-card-text" id="msNext"></p>
+            <a class="btn btn-gold ms-card-go" href="index.html#quiz">Take the test</a>
+            <p class="ms-card-links"><button type="button" class="ms-link ms-link-light" id="msLatestReport">See the full report</button></p>
+          </div>
+
+          <h2 class="ms-h">Your results</h2>
+          <ul class="ms-list" id="msList"></ul>
+          <p class="ms-under"><button type="button" class="ms-link" id="msAdd">Add a score from before</button></p>
+
+          <details class="ms-fold" id="msAreas">
+            <summary>How your areas have changed</summary>
+            <p class="ms-sub" id="msAreasWhen"></p>
+            <div class="ms-pairs" id="msBars"></div>
+          </details>
+
+          <details class="ms-fold" id="msData">
+            <summary>Your data, CSV and sign out</summary>
+            <p class="ms-data-text" id="msFacts"></p>
+            <p class="ms-data-text" id="msProfileLine"></p>
+            <div class="ms-data-actions">
+              <button type="button" class="btn btn-ghost-green" id="msCsv">Download as CSV</button>
+              <button type="button" class="btn btn-ghost-green" id="msRawToggle" aria-expanded="false" aria-controls="msRawWrap">Show the raw table</button>
+              <button type="button" class="btn btn-ghost-green" id="msOut">Sign out</button>
+            </div>
+            <div class="ms-scroll" id="msRawWrap" hidden>
+              <p class="ms-sub">Each row as saved in the "My Knee Score results" spreadsheet, with your answer to each question. In the spreadsheet itself the answers are encrypted.</p>
+              <table class="ms-table ms-raw" id="msRaw"></table>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="disclaimer">
+    <div class="wrap">
+      <strong>Important.</strong> These scores are for education and self-tracking. A score is not a diagnosis and does not replace advice from a doctor or physiotherapist.
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>&copy; 2026 mykneescore.com</p>
+    <p><a href="index.html#quiz">Take the test</a> &middot; <a href="track-progress.html#meaning">Score guide</a> &middot; <a href="advanced/index.html">Advanced scores</a> &middot; <a href="#top">Back to top</a></p>
+    <p class="foot-find">Our sites: <a href="https://mykneescan.com/?utm_source=mykneescore&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">mykneescan.com</a> &middot; <a href="https://kneelens.com/?utm_source=mykneescore&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">kneelens.com</a></p>
+    <p class="foot-find">Find me: <a href="https://chinmaygupte.com" target="_blank" rel="noopener">chinmaygupte.com</a> &middot; <a href="https://sportshealing.com" target="_blank" rel="noopener">sportshealing.com</a></p>
+    <p class="foot-version">Page updated 29 December 2026</p>
+    <p class="foot-find">Information, not medical advice. &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="mailto:sportshealingcalendar@gmail.com">Contact us</a></p>
+  </div>
+</footer>
+
+<dialog class="ms-dialog ms-report" id="msReport" aria-labelledby="msReportTitle">
+  <div class="ms-report-card">
+    <h2 id="msReportTitle" tabindex="-1">Your knee score</h2>
+    <p class="ms-report-when" id="msReportWhen"></p>
+    <p class="ms-report-when" id="msReportWho" hidden></p>
+    <div class="ms-dial"><svg viewBox="0 0 200 110" aria-hidden="true"><path class="ms-dial-track" d="M 16 100 A 84 84 0 0 1 184 100" pathLength="100"/><path class="ms-dial-fill" id="msDialFill" d="M 16 100 A 84 84 0 0 1 184 100" pathLength="100"/></svg><p class="ms-dial-num"><span id="msReportScore"></span><small>out of 100</small></p></div>
+    <p class="ms-report-band" id="msReportBand"></p>
+    <p class="ms-report-advice" id="msReportAdvice"></p>
+    <p class="ms-report-scan" id="msReportScan" hidden>Consider a clinical review that may result in a knee scan.</p>
+    <p class="ms-report-typed" id="msReportTyped" hidden></p>
+    <div id="msReportBreakdown">
+      <p class="ms-report-k">How your score breaks down</p>
+      <div class="ms-report-cats" id="msReportCats"></div>
+    </div>
+  </div>
+  <div id="msReportAnswersWrap"><h3 class="ms-report-h">Your answers</h3>
+  <table class="ms-table ms-report-answers"><thead><tr><th scope="col">Question</th><th scope="col">Your answer</th></tr></thead><tbody id="msReportAnswers"></tbody></table></div>
+  <p class="ms-note">A score is not a diagnosis and does not replace advice from a doctor or physiotherapist.</p>
+  <div class="ms-actions ms-dialog-actions">
+    <button type="button" class="btn btn-gold" id="msReportPrint">Print or save as PDF</button>
+    <button type="button" class="btn btn-ghost-green" id="msReportEdit">Edit this result</button>
+    <button type="button" class="btn btn-ghost-green" id="msReportClose">Close</button>
+  </div>
+</dialog>
+
+<dialog class="ms-dialog" id="msEdit" aria-labelledby="msEditTitle">
+  <form id="msEditForm" novalidate>
+    <h2 id="msEditTitle" tabindex="-1">Edit this result</h2>
+    <p class="ms-sub" id="msEditSub">Your score comes from your answers: change an answer and the score follows. The date is the day you took the test.</p>
+    <fieldset class="ms-q ms-mode" id="msEditMode"><legend>How do you want to add it?</legend>
+      <label><input type="radio" name="e-mode" value="answers" checked> Answer the ten questions</label>
+      <label><input type="radio" name="e-mode" value="paper"> Type in the score from a paper test</label>
+    </fieldset>
+    <p class="ms-field"><label for="msEditDate">Date of the test</label> <input type="date" id="msEditDate" lang="en-GB" required></p>
+    <div id="msEditPaper" hidden>
+      <p class="ms-field"><label for="msEditTyped">Score (0 to 100)</label> <input type="number" id="msEditTyped" inputmode="numeric" min="0" max="100" step="1"></p>
+      <p class="ms-field ms-field-note"><label for="msEditNote">Note (optional)</label><textarea id="msEditNote" rows="3" maxlength="500"></textarea><span class="ms-count" id="msEditNoteCount" aria-live="polite"></span></p>
+    </div>
+    <div id="msEditQs"></div>
+    <p class="ms-edit-score" id="msEditScore" aria-live="polite"></p>
+    <p class="ms-msg" id="msEditMsg" role="status" aria-live="polite"></p>
+    <div class="ms-actions ms-dialog-actions">
+      <button type="submit" class="btn btn-gold" id="msEditSave">Save to my Google Drive</button>
+      <button type="button" class="btn btn-ghost-green" id="msEditDelete">Delete this result</button>
+      <button type="button" class="btn btn-ghost-green" id="msEditCancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog class="ms-dialog" id="msProfile" aria-labelledby="msProfileTitle">
+  <form id="msProfileForm" novalidate>
+    <h2 id="msProfileTitle" tabindex="-1">Your profile</h2>
+    <p class="ms-sub">Optional: fill in what you like. It shows your scores in context here, such as which knee a result is about.</p>
+    <fieldset class="ms-q"><legend>Which knee</legend>
+      <label><input type="radio" name="p-knee" value="left"> Left knee</label>
+      <label><input type="radio" name="p-knee" value="right"> Right knee</label>
+      <label><input type="radio" name="p-knee" value="both"> Both knees</label>
+    </fieldset>
+    <p class="ms-field"><label for="msProfileBorn">Year of birth</label> <input type="number" id="msProfileBorn" inputmode="numeric" min="1900" step="1"></p>
+    <fieldset class="ms-q"><legend>Sex</legend>
+      <label><input type="radio" name="p-sex" value="female"> Female</label>
+      <label><input type="radio" name="p-sex" value="male"> Male</label>
+      <label><input type="radio" name="p-sex" value="not-said"> Prefer not to say</label>
+    </fieldset>
+    <p class="ms-field ms-field-note"><label for="msProfileNote">A note (optional)</label><textarea id="msProfileNote" rows="3" maxlength="500" placeholder="For example: an injury or operation, and when"></textarea><span class="ms-count" id="msProfileNoteCount" aria-live="polite"></span></p>
+    <p class="ms-sub">If you fill in your profile, it is saved to a second spreadsheet, "My Knee Score profile", in your own Google Drive, encrypted in your browser like your results. It is used only to show your scores in context on this site; none of it comes to us. Remove my profile empties it; the empty spreadsheet stays in your Drive until you delete it there. <a href="privacy.html">Privacy</a></p>
+    <p class="ms-msg" id="msProfileMsg" role="status" aria-live="polite"></p>
+    <div class="ms-actions ms-dialog-actions">
+      <button type="submit" class="btn btn-gold" id="msProfileSave">Save to my Google Drive</button>
+      <button type="button" class="btn btn-ghost-green" id="msProfileClear">Remove my profile</button>
+      <button type="button" class="btn btn-ghost-green" id="msProfileCancel">Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="js/my-scores.mjs"></script>
+</body>
+</html>

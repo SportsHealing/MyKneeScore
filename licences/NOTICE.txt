@@ -1,0 +1,29 @@
+Third-party software and content used on mykneescore.com
+
+SovereignWebsite, Site__Health__MyKneeScore
+https://github.com/SovereignWebsite/Site__Health__MyKneeScore
+Code: Apache License 2.0 (Apache-2.0.txt). Content: CC BY 4.0,
+https://creativecommons.org/licenses/by/4.0/
+
+  Used unchanged:
+    api/v0/v0.8/
+    js/*.mjs, apart from the two files listed below
+    js/menu.js, css/account.css, css/activity.css, css/contrast.css,
+    css/debug.css, css/my-scores.css, css/pages.css
+  Changed by SportsHealing:
+    js/config.js        our address and Google client
+    js/mks-store.mjs    sign-in is off inside another site's frame
+    js/mks-debug.mjs    link to a page we do not have removed
+    css/signin.css      taken from css/home.css
+    my-scores.html, privacy.html, terms.html
+    index.html          sign-in card, save box, Options and account button
+    tools/signin/       tests adapted to this repository
+
+Some of these files are SovereignWebsite's copies of My Knee Score's own
+earlier styles, scripts and questions. This notice makes no claim that those
+parts belong to SovereignWebsite, and gives no licence to them.
+
+Fonts: Cormorant Garamond and Hanken Grotesk, SIL Open Font License 1.1
+(fonts/OFL-cormorantgaramond.txt, fonts/OFL-hankengrotesk.txt).
+
+Everything else on this site is not openly licensed.
