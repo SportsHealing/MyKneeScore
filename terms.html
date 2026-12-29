@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of service | My Knee Score</title>
+<meta name="description" content="The rules for using mykneescore.com: what the knee scores are, what they are not, and our responsibility to you.">
+<link rel="canonical" href="https://mykneescore.com/terms.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="My Knee Score">
+<meta property="og:title" content="Terms of service | My Knee Score">
+<meta property="og:description" content="The rules for using mykneescore.com: what the knee scores are, what they are not, and our responsibility to you.">
+<meta property="og:url" content="https://mykneescore.com/terms.html">
+<meta property="og:image" content="https://mykneescore.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="My Knee Score. Put a number on your knee.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #0e2b22;
+    --green-ink:  #16382d;
+    --green-soft: #23503f;
+    --sage:       #7c9284;
+    --gold:       #b58f47;
+    --gold-pale:  #e6d5ac;
+    --ivory:      #faf7ef;
+    --paper:      #f3efe3;
+    --text:       #22312a;
+    --line:       rgba(22, 56, 45, 0.16);
+    --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+    --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    /* Extended palette. Every colour used on the page is named here, so no
+       literal appears anywhere below. The RGB triplets exist so an alpha
+       variant does not need a second copy of the colour value. */
+    --white:            #fff;
+    --rust:             #8c4a2f;
+    --green-mist:       #a6c1b2;
+    --green-light:      #b6cdbf;
+    --bone:             #e9e2ce;
+    --bone-active:      #cfdbd0;
+    --bone-detail:      #c8cfc4;
+    --text-muted:       #45564c;
+    --text-muted-deep:  #3c4c43;
+    --text-soft:        #6b7a70;
+    --text-soft-deep:   #55665c;
+    --ivory-rgb:        250, 247, 239;
+    --gold-rgb:         181, 143, 71;
+    --gold-pale-rgb:    230, 213, 172;
+    --green-ink-rgb:    22, 56, 45;
+    --bone-rgb:         233, 226, 206;
+    --bone-active-rgb:  207, 219, 208;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  body {
+    font-family: var(--body);
+    font-size: clamp(1.0rem, 0.95rem + 0.3vw, 1.125rem);
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--ivory);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap { width: min(1080px, 92%); margin-inline: auto; }
+
+  a { color: var(--green-ink); }
+  a:focus-visible, button:focus-visible, input:focus-visible + label {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .eyebrow {
+    font-family: var(--body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.12; color: var(--green-ink); }
+  h1 { font-size: clamp(2.5rem, 1.8rem + 3.4vw, 4.4rem); letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.9rem, 1.5rem + 1.8vw, 2.9rem); }
+  h3 { font-size: clamp(1.3rem, 1.15rem + 0.7vw, 1.65rem); }
+
+  /* ---------- Header ---------- */
+  header {
+    background: var(--green-deep);
+    color: var(--ivory);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid rgba(var(--gold-pale-rgb), 0.25);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0;
+  }
+  .wordmark {
+    font-family: var(--body);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--ivory);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .wordmark span { color: var(--gold-pale); }
+  .nav ul { display: flex; gap: clamp(0.9rem, 2.5vw, 2rem); list-style: none; }
+  .nav ul a {
+    color: var(--ivory);
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .nav ul a:hover { border-color: var(--gold); }
+  .nav .start-link {
+    color: var(--green-deep);
+    background: var(--gold-pale);
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    border-bottom: none;
+  }
+  .nav .start-link:hover { background: var(--white); border-bottom: none; }
+  @media (max-width: 1100px) {
+    .wordmark { font-size: 1.35rem; }
+    .nav ul { gap: clamp(0.6rem, 1.6vw, 1.1rem); }
+    .nav ul a { font-size: 0.95rem; white-space: nowrap; }
+    .nav .start-link { padding: 0.4rem 0.85rem; }
+  }
+  /* Seven menu items: on narrower screens the least used make way, so the menu stays on one line. All are in the phone menu. */
+  @media (max-width: 1180px) {
+    .nav ul li:nth-child(1) { display: none; }
+  }
+  @media (max-width: 960px) {
+    .nav ul li:nth-child(4) { display: none; }
+  }
+  @media (max-width: 780px) {
+    .nav ul li:nth-child(5) { display: none; }
+  }
+  @media (max-width: 760px) {
+    .wordmark { font-size: 1.25rem; }
+    .nav ul { gap: 0.6rem; }
+    .nav ul a { font-size: 0.9rem; }
+  }
+  @media (max-width: 700px) {
+    .nav ul li:not(:last-child):not(.nav-adv) { display: none; }
+    .nav ul { gap: 0.9rem; }
+    .nav .nav-long { display: none; }
+  }
+  @media (max-width: 700px) {
+    .nav ul a { white-space: nowrap; }
+  }
+  @media (max-width: 440px) {
+    .nav { gap: 0.6rem; }
+    .wordmark { font-size: 1.25rem; }
+    .nav ul { gap: 0.7rem; }
+    .nav ul a { font-size: 0.95rem; }
+    .nav .start-link { padding: 0.4rem 0.75rem; }
+  }
+  @media (max-width: 350px) {
+    .wordmark { font-size: 1.1rem; }
+    .nav ul { gap: 0.5rem; }
+    .nav ul a { font-size: 0.88rem; }
+    .nav .start-link { padding: 0.35rem 0.6rem; }
+  }
+  .btn {
+    display: inline-block;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 0.85rem 1.7rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-gold { background: var(--gold); color: var(--green-deep); }
+  .btn-gold:hover { background: var(--gold-pale); }
+  .btn-ghost { background: transparent; color: var(--ivory); border-color: rgba(var(--ivory-rgb), 0.45); }
+  .btn-ghost:hover { border-color: var(--gold-pale); color: var(--gold-pale); }
+  /* Disclaimer + footer */
+  .disclaimer {
+    background: var(--paper);
+    border-block: 1px solid var(--line);
+    padding: 2rem 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+  footer {
+    background: var(--green-deep);
+    color: rgba(var(--ivory-rgb), 0.75);
+    padding: 2.2rem 0;
+    font-size: 0.9rem;
+  }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; }
+  .foot-find { flex-basis: 100%; margin: 0; font-size: 0.9rem; }
+  .foot-version { flex-basis: 100%; margin: 0; font-size: 0.82rem; color: rgba(var(--ivory-rgb), 0.55); }
+  footer a { color: var(--gold-pale); text-decoration: none; display: inline-block; padding: 0.35rem 0; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ---------- Anatomy page: additions only ---------- */
+  html { scroll-padding-top: 90px; }
+  .nav ul a[aria-current="page"] { border-color: var(--gold); }
+
+  /* Hero */
+  .a-hero { background: var(--paper); border-bottom: 1px solid var(--line); padding: clamp(2.6rem, 6vw, 4.4rem) 0; }
+  .a-hero .lede { max-width: 40em; margin-top: 1rem; color: var(--text-muted-deep); }
+  .a-hero h1 em { font-style: italic; color: var(--gold); }
+
+  /* Jump bar */
+  .jump { border-bottom: 1px solid var(--line); background: var(--ivory); }
+  .jump-inner { display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0.85rem 0; }
+  .jump a {
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--green-ink);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .jump a:hover { background: var(--green-ink); color: var(--ivory); border-color: var(--green-ink); }
+
+  /* Section frame */
+  section.block { padding: clamp(2.6rem, 6vw, 4.2rem) 0; }
+  section.block + section.block { border-top: 1px solid var(--line); }
+  .block-head { max-width: 46em; margin-bottom: 2rem; }
+  .block-head p { margin-top: 0.7rem; color: var(--text-muted-deep); }
+
+  /* Diagram */
+  .map { background: var(--paper); }
+  .map-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+  .map-figure { background: var(--ivory); border: 1px solid var(--line); border-radius: 16px; padding: 1rem; }
+  .map-figure svg { width: 100%; height: auto; display: block; }
+  .map-note { font-size: 0.85rem; color: var(--text-soft-deep); margin-top: 0.6rem; text-align: center; }
+
+  .key { display: grid; gap: 0.5rem; }
+  .key h2 { margin-bottom: 0.4rem; }
+  .key > p { color: var(--text-muted-deep); margin-bottom: 0.7rem; }
+  .key-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    font-family: var(--body);
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .key-row:hover, .key-row.is-active { background: var(--ivory); border-color: var(--green-soft); }
+  .swatch { width: 14px; height: 14px; border-radius: 3px; flex: none; border: 1px solid var(--green-ink); }
+  .sw-bone { background: var(--bone); }
+  .sw-lig { background: var(--gold); }
+  .sw-cart { background: var(--sage); }
+  .key-row b { font-weight: 600; }
+  .key-row small { color: var(--text-soft-deep); font-size: 0.85rem; }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.1rem; }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--sage);
+    border-radius: 16px;
+    padding: 1.5rem 1.6rem;
+    scroll-margin-top: 100px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .card.is-active { border-left-color: var(--gold); box-shadow: 0 0 0 2px rgba(var(--gold-rgb), 0.35); }
+  .card .tag {
+    font-family: var(--body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+  }
+  .card h3 { margin: 0.3rem 0 0.5rem; }
+  .card .role { font-size: 0.97rem; color: var(--text-muted-deep); }
+  .card .sub {
+    font-family: var(--body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 1.1rem 0 0.6rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+  .card ul { list-style: none; display: grid; gap: 0.5rem; }
+  .card li { position: relative; padding-left: 1.1rem; font-size: 0.95rem; }
+  .card li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .card li b { font-weight: 600; color: var(--green-ink); }
+
+  /* Red flags */
+  .flags { background: var(--green-deep); color: var(--ivory); }
+  .flags h2 { color: var(--gold-pale); }
+  .flags > .wrap > p { color: rgba(var(--ivory-rgb), 0.85); max-width: 44em; margin-top: 0.8rem; }
+  .flag-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; margin-top: 1.6rem; }
+  .flag-list li {
+    border: 1px solid rgba(var(--gold-pale-rgb), 0.3);
+    border-radius: 16px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.95rem;
+    color: rgba(var(--ivory-rgb), 0.9);
+  }
+
+  /* Closing call to action */
+  .a-cta { text-align: center; }
+  .a-cta p { max-width: 34em; margin: 0.8rem auto 1.6rem; color: var(--text-muted-deep); }
+
+  /* Diagram parts */
+  .anat [data-part] { cursor: pointer; }
+  .anat .bone { fill: var(--bone); stroke: var(--green-ink); stroke-width: 1.6; transition: fill 0.2s; }
+  .anat .lig { fill: none; stroke: var(--gold); stroke-width: 8; stroke-linecap: round; transition: stroke 0.2s, stroke-width 0.2s; }
+  .anat .cart { fill: var(--sage); stroke: var(--green-ink); stroke-width: 1.1; transition: fill 0.2s; }
+  .anat .patella { fill: rgba(var(--bone-rgb), 0.72); stroke: var(--green-ink); stroke-width: 1.6; transition: fill 0.2s; }
+  .anat .lead { stroke: rgba(var(--green-ink-rgb), 0.32); stroke-width: 1; }
+  .anat .bone-detail { fill: var(--bone-detail); stroke: var(--green-ink); stroke-width: 1; }
+  .anat .lbl { font-family: var(--body); font-size: 13px; font-weight: 600; fill: var(--text-muted-deep); transition: fill 0.2s; }
+  .anat [data-part]:hover .bone, .anat [data-part].is-active .bone { fill: var(--bone-active); }
+  .anat [data-part]:hover .patella, .anat [data-part].is-active .patella { fill: rgba(var(--bone-active-rgb), 0.85); }
+  .anat [data-part]:hover .lig, .anat [data-part].is-active .lig { stroke: var(--green-soft); stroke-width: 11; }
+  .anat [data-part]:hover .cart, .anat [data-part].is-active .cart { fill: var(--green-soft); }
+  .anat [data-part]:hover .lbl, .anat [data-part].is-active .lbl { fill: var(--green-ink); font-weight: 700; }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .map-grid { grid-template-columns: 1fr; }
+    .map-figure { max-width: 420px; margin-inline: auto; }
+  }
+
+
+  /* ---- From index.html: section heads, score bands, tracking chart ---- */
+  .section-head { max-width: 42em; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .section-head p { margin-top: 0.9rem; color: var(--text-muted); }
+  /* Score bands */
+  .bands { display: grid; gap: 0.8rem; }
+  .band {
+    display: grid;
+    grid-template-columns: 110px 180px 1fr;
+    gap: 1.2rem;
+    align-items: center;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.1rem 1.4rem;
+  }
+  .band-range { font-family: var(--display); font-size: 1.7rem; font-weight: 600; color: var(--green-ink); }
+  .band-name { font-weight: 600; }
+  .band-name::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 0.55rem; }
+  .band.b1 .band-name::before { background: var(--green-soft); }
+  .band.b2 .band-name::before { background: var(--sage); }
+  .band.b3 .band-name::before { background: var(--gold); }
+  .band.b4 .band-name::before { background: var(--rust); }
+  .band p { font-size: 0.96rem; color: var(--text-muted); }
+  @media (max-width: 760px) {
+    .band { grid-template-columns: 1fr; gap: 0.3rem; }
+  }
+
+  /* Tracking */
+  .track { background: var(--green-deep); color: var(--ivory); }
+  .track h2, .track h3 { color: var(--ivory); }
+  .track .section-head p { color: rgba(var(--ivory-rgb), 0.8); }
+  .track-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .chart {
+    background: var(--green-ink);
+    border: 1px solid rgba(var(--gold-pale-rgb), 0.3);
+    border-radius: 16px;
+    padding: 1.6rem;
+  }
+  .chart-title { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-pale); margin-bottom: 1.2rem; }
+  .bars { display: flex; align-items: flex-end; gap: clamp(0.5rem, 2vw, 1rem); height: 190px; }
+  .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; gap: 0.4rem; }
+  .bar i {
+    display: block;
+    background: linear-gradient(180deg, var(--green-mist), var(--green-soft));
+    border-radius: 6px 6px 2px 2px;
+    height: calc(var(--v) * 1%);
+  }
+  .bar b { font-family: var(--display); font-size: 1.1rem; color: var(--gold-pale); font-weight: 600; }
+  .bar span { font-size: 0.72rem; color: rgba(var(--ivory-rgb), 0.6); }
+  .track p.small { font-size: 0.9rem; color: rgba(var(--ivory-rgb), 0.6); margin-top: 1.2rem; }
+
+    @media (max-width: 860px) { .track-grid { grid-template-columns: 1fr; } }
+
+  /* ---- Page content: steps, notes, two column lists ---- */
+  .steps-list { list-style: none; display: grid; gap: 1rem; counter-reset: step; max-width: 46em; }
+  .steps-list li { position: relative; padding: 1.1rem 1.3rem 1.1rem 4rem; background: var(--white); border: 1px solid var(--line); border-radius: 14px; counter-increment: step; }
+  .steps-list li::before { content: counter(step); position: absolute; left: 1.1rem; top: 1rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--green-ink); color: var(--gold-pale); font-family: var(--display); font-weight: 600; font-size: 1.15rem; display: grid; place-items: center; }
+  .steps-list b { display: block; color: var(--green-ink); margin-bottom: 0.2rem; }
+  .steps-list p { color: var(--text-muted-deep); font-size: 0.97rem; }
+  .note-list { list-style: none; display: grid; gap: 0.7rem; max-width: 46em; margin-top: 1.4rem; }
+  .note-list li { padding-left: 1.6rem; position: relative; color: var(--text-muted-deep); }
+  .note-list li::before { content: ""; position: absolute; left: 0; top: 0.55rem; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+  .note-list b { color: var(--green-ink); }
+  .paper-bg { background: var(--paper); }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .note-list + .note-list { margin-top: 1.6rem; }
+  .tile { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.3rem; }
+  .tile h3 { font-family: var(--display); font-size: 1.35rem; color: var(--green-ink); margin-bottom: 0.5rem; }
+  .tile p, .tile li { color: var(--text-muted-deep); font-size: 0.96rem; }
+  .tile ul { padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; }
+  .btn-ghost-dark { background: transparent; color: var(--green-ink); border-color: var(--green-ink); }
+  .btn-ghost-dark:hover { background: var(--green-ink); color: var(--ivory); }
+  .track .note-list li { color: rgba(var(--ivory-rgb), 0.85); }
+  .track .note-list b { color: var(--gold-pale); }
+
+
+  /* Menu stays on one line: links never wrap, and all six fit on wide screens */
+  .nav ul a { white-space: nowrap; }
+  @media (min-width: 1101px) {
+    .nav ul { gap: 1.4rem; }
+    .nav ul a { font-size: 1rem; }
+  }
+
+  /* Phone menu button: every page link in a dropdown */
+  .nav-toggle { display: none; }
+  @media (max-width: 700px) {
+    .nav { position: relative; }
+    .nav > nav { margin-left: auto; }
+    .nav ul li.nav-adv { display: none; }
+    .nav-toggle { display: inline-flex; flex-direction: column; justify-content: center; gap: 4px; width: 2.6rem; height: 2.4rem; padding: 0 0.62rem; background: transparent; border: 1px solid rgba(var(--gold-pale-rgb), 0.45); border-radius: 10px; cursor: pointer; flex: none; }
+    .nav-toggle span { display: block; height: 2px; background: var(--ivory); border-radius: 2px; }
+    .nav-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .nav.open ul { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--green-deep); border-top: 1px solid rgba(var(--gold-pale-rgb), 0.25); padding: 0.3rem 0 1rem; z-index: 30; }
+    .nav.open ul li { display: block !important; }
+    .nav.open ul a { display: block; padding: 0.85rem 0.2rem; font-size: 1.05rem; border-bottom: 1px solid rgba(var(--gold-pale-rgb), 0.15); }
+    .nav.open ul .nav-long { display: inline; }
+    .nav.open ul .start-link { margin-top: 0.9rem; text-align: center; border-bottom: none; }
+  }
+
+  /* Header spans the full screen: logo and Start the test sit in the corners */
+  header .wrap.nav { width: auto; max-width: none; margin-inline: 0; padding-inline: clamp(1rem, 3vw, 2.5rem); }
+  @media (max-width: 700px) {
+    header .nav.open ul { padding-inline: clamp(1rem, 3vw, 2.5rem); }
+  }
+  /* ---------- Legal pages: additions only ---------- */
+  .legal { padding: clamp(2.4rem, 6vw, 4rem) 0 clamp(3rem, 7vw, 5rem); }
+  .legal .wrap { max-width: 46em; }
+  .legal h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); margin: 2.6rem 0 0.8rem; scroll-margin-top: 90px; }
+  .legal h3 { font-family: var(--body); font-size: 1.05rem; font-weight: 700; color: var(--green-ink); margin: 1.4rem 0 0.4rem; }
+  .legal p, .legal li { font-size: 1.05rem; line-height: 1.65; }
+  .legal p { margin: 0 0 0.8rem; }
+  .legal ul { margin: 0 0 1rem; padding-left: 1.3rem; }
+  .legal li { margin-bottom: 0.35rem; }
+  .legal a { color: var(--green-ink); overflow-wrap: anywhere; }
+  .legal p, .legal li { overflow-wrap: break-word; }
+  .legal .table-scroll { overflow-x: auto; margin: 0 0 1.2rem; }
+  .legal table { border-collapse: collapse; width: 100%; min-width: 30em; font-size: 0.98rem; }
+  .legal th, .legal td { text-align: left; vertical-align: top; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); }
+  .legal th { font-weight: 700; color: var(--green-ink); border-bottom: 2px solid var(--green-ink); }
+  .legal mark.todo { background: var(--gold-pale); color: var(--green-deep); padding: 0 0.2em; border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="index.html">My<span>Knee</span>Score</a>
+    <nav aria-label="Main">
+      <ul id="mainMenu">
+        <li><a href="index.html#how">How it works</a></li>
+        <li><a href="female-knee-score.html">Female Knee Score</a></li>
+        <li><a href="paediatrics.html">Paediatrics</a></li>
+        <li><a href="track-progress.html">Track progress</a></li>
+        <li><a href="anatomy.html">Knee anatomy</a></li>
+        <li class="nav-adv"><a href="advanced/index.html">Advanced<span class="nav-long"> scores</span></a></li>
+        <li><a class="start-link" href="index.html#quiz">Start the test</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<script>
+  /* Phone menu button: opens a list of every page */
+  (function () {
+    var nav = document.querySelector(".nav"), btn = nav && nav.querySelector(".nav-toggle");
+    if (!btn) { return; }
+    function set(open) {
+      nav.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    btn.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    nav.querySelector("ul").addEventListener("click", function (e) { if (e.target.closest("a")) { set(false); } });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) { set(false); btn.focus(); }
+    });
+  })();
+</script>
+
+<main id="top">
+  <section class="a-hero">
+    <div class="wrap">
+      <h1>Terms of service</h1>
+    </div>
+  </section>
+  <section class="legal">
+    <div class="wrap">
+      <p><strong>Version:</strong> 1.0<br><strong>Last updated:</strong> <mark class="todo">[DATE]</mark><br><strong>Website:</strong> mykneescore.com</p>
+      <p>These terms are the rules for using mykneescore.com. Please read them. If you are under 18, ask a parent or guardian (an adult responsible for you) to read them with you.</p>
+      <h2 id="the-short-version">The short version</h2>
+      <ul>
+      <li>My Knee Score is free. You answer questions about your knee and get a score.</li>
+      <li>Your score is general health information (facts for everyone, not advice about you). It is not medical advice and it is not a diagnosis (a finding by a doctor about what is wrong with your knee).</li>
+      <li>A good score does not mean your knee is healthy. If you are worried, see a doctor, physiotherapist or other qualified health professional.</li>
+      <li>Get medical help the same day if you have any of the warning signs in clause 6.</li>
+      <li>Your answers and your score stay on your device. We do not collect them.</li>
+      <li>Some links go to businesses connected to us. One of them sells private knee scans. You never have to use them.</li>
+      <li>We do not remove any right the law gives you.</li>
+      </ul>
+      <h2 id="1-who-we-are">1. Who we are</h2>
+      <p class="clause" id="c1.1">1.1 mykneescore.com is run by <mark class="todo">[OPERATOR LEGAL NAME]</mark> ("we", "us", "our").</p>
+      <p class="clause" id="c1.2">1.2 We are a company registered in England and Wales.</p>
+      <ul>
+      <li>Company number: <mark class="todo">[COMPANY NUMBER]</mark></li>
+      <li>Registered office (our official address): <mark class="todo">[REGISTERED OFFICE ADDRESS]</mark></li>
+      <li>Email: <mark class="todo">[CONTACT EMAIL]</mark></li>
+      <li>VAT number: <mark class="todo">[VAT NUMBER, OR DELETE THIS LINE IF NOT VAT REGISTERED]</mark></li>
+      </ul>
+      <p class="clause" id="c1.3">1.3 Our clinical lead is Dr Chinmay Gupte, a consultant knee surgeon. He is registered with the General Medical Council (GMC number <mark class="todo">[GMC NUMBER]</mark>).</p>
+      <p class="clause" id="c1.4">1.4 "The site" means mykneescore.com and every page and test on it. "You" means the person using the site.</p>
+      <h2 id="2-when-these-terms-apply">2. When these terms apply</h2>
+      <p class="clause" id="c2.1">2.1 These terms apply every time you use the site.</p>
+      <p class="clause" id="c2.2">2.2 Before you start any test, the site shows you a disclaimer (an important notice). You must tick a box to accept it. When you tick the box, you also agree to these terms. Clause 5 explains how the two fit together.</p>
+      <p class="clause" id="c2.3">2.3 If you only read our pages and do not take a test, these terms still apply as a notice (a statement of the rules and of our responsibility).</p>
+      <p class="clause" id="c2.4">2.4 If you do not agree with these terms, please do not use the site.</p>
+      <p class="clause" id="c2.5">2.5 Our privacy policy explains what happens to your information. You can read it at <a href="privacy.html">mykneescore.com/privacy.html</a>.</p>
+      <h2 id="3-what-the-site-does">3. What the site does</h2>
+      <p class="clause" id="c3.1">3.1 The site gives you:</p>
+      <ul>
+      <li>questionnaires (sets of questions) about your knee</li>
+      <li>a score worked out from your own answers</li>
+      <li>a band for that score, such as "Good" or "Pay attention"</li>
+      <li>general guidance on a possible next step</li>
+      <li>a way to take a test again and compare your scores over time</li>
+      <li>pages of general information about knees.</li>
+      </ul>
+      <p class="clause" id="c3.2">3.2 The site is free. You do not need an account. We do not sell anything on this site.</p>
+      <p class="clause" id="c3.3">3.3 The site has three kinds of test:</p>
+      <ul>
+      <li><strong>Our own tests.</strong> We wrote these. They include the Short Knee Score. They have not been clinically validated (proven in formal research studies).</li>
+      <li><strong>Published tests.</strong> Other people wrote these. They are used in research and in clinics. Each one shows who wrote it and where it was published.</li>
+      <li><strong>Tests for children and young people.</strong> These are in the Paediatrics section.</li>
+      </ul>
+      <h2 id="4-what-the-site-does-not-do">4. What the site does not do</h2>
+      <p class="clause" id="c4.1">4.1 The site does not give medical advice.</p>
+      <p class="clause" id="c4.2">4.2 The site does not give a diagnosis.</p>
+      <p class="clause" id="c4.3">4.3 No doctor or other health professional checks your answers or your score.</p>
+      <p class="clause" id="c4.4">4.4 Your score is worked out only from the answers you choose. It can only be as accurate as those answers.</p>
+      <p class="clause" id="c4.5">4.5 A good score does not mean your knee is healthy. You may still have a problem that needs treatment or an operation.</p>
+      <p class="clause" id="c4.6">4.6 A poor score does not mean you need treatment, a scan or an operation.</p>
+      <p class="clause" id="c4.7">4.7 Any next step the site suggests is general guidance only. Only a qualified health professional who assesses you can advise you on your care.</p>
+      <p class="clause" id="c4.8">4.8 Do not start, stop, change or delay any treatment because of your score.</p>
+      <p class="clause" id="c4.9">4.9 Using the site does not make you a patient of Dr Gupte or of anyone else. It does not create a doctor and patient relationship.</p>
+      <h2 id="5-the-disclaimer">5. The disclaimer</h2>
+      <p class="clause" id="c5.1">5.1 The disclaimer you tick before a test is part of these terms.</p>
+      <p class="clause" id="c5.2">5.2 The disclaimer has a version number and date. If you save a PDF report, the report shows the version you accepted and when you accepted it.</p>
+      <p class="clause" id="c5.3">5.3 The disclaimer and these terms are meant to say the same thing. If they ever differ on the same point, the wording that is better for you applies.</p>
+      <p class="clause" id="c5.4">5.4 Your tick is not saved by us. You will be asked again each time you open or reload a test.</p>
+      <h2 id="6-when-to-get-help-straight-away">6. When to get help straight away</h2>
+      <p class="clause" id="c6.1">6.1 Get medical help the same day if your knee:</p>
+      <ul>
+      <li>is hot, red and swollen</li>
+      <li>follows a significant injury</li>
+      <li>locks</li>
+      <li>gives way</li>
+      <li>will not take your weight.</li>
+      </ul>
+      <p class="clause" id="c6.2">6.2 Call NHS 111, or 999 in an emergency. Do this whatever your score.</p>
+      <p class="clause" id="c6.3">6.3 The site is not an emergency service. Nobody reads your answers, so nobody will contact you.</p>
+      <h2 id="7-who-can-use-the-site">7. Who can use the site</h2>
+      <p class="clause" id="c7.1">7.1 The site is for people in the United Kingdom aged 11 and over.</p>
+      <p class="clause" id="c7.2">7.2 If you are under 18, ask a parent or guardian to read these terms and the disclaimer with you before you tick the box.</p>
+      <p class="clause" id="c7.3">7.3 If you are a parent or guardian helping a child, you are responsible for how the child uses the site.</p>
+      <p class="clause" id="c7.4">7.4 You can fill in a test for someone else only if they ask you to, or if you are their parent, guardian or carer.</p>
+      <p class="clause" id="c7.5">7.5 If you are a health professional, you may use the site with your patients. You stay responsible for your own professional judgement. Clause 9.5 sets a limit on published tests.</p>
+      <h2 id="8-rules-for-using-the-site">8. Rules for using the site</h2>
+      <p class="clause" id="c8.1">8.1 You may use the site for your own personal use, and to help someone you care for.</p>
+      <p class="clause" id="c8.2">8.2 You must not:</p>
+      <ul>
+      <li>break the law when using the site</li>
+      <li>try to damage the site, or get into parts of it that are not public</li>
+      <li>put a virus or other harmful code on the site</li>
+      <li>use a robot or other automatic tool to copy the site in bulk</li>
+      <li>change a score, report or personal link and then pass it off as a real result from us</li>
+      <li>say or suggest that we, or Dr Gupte, have examined you, diagnosed you or approved your treatment</li>
+      <li>use our name or logo in a way that suggests we support you or your business.</li>
+      </ul>
+      <p class="clause" id="c8.3">8.3 If you break these rules, we can stop you using the site. We may also report serious misuse to the police.</p>
+      <h2 id="9-who-owns-the-site-and-its-tests">9. Who owns the site and its tests</h2>
+      <p class="clause" id="c9.1">9.1 <strong>Our material.</strong> We own, or have permission to use, everything on the site. This includes the words, design, pictures, scoring methods, software and our own tests. It is protected by copyright (the legal right that stops people copying work without permission) and other rights. All rights are reserved (we keep every right we do not give you in these terms).</p>
+      <p class="clause" id="c9.2">9.2 <strong>Our names.</strong> "My Knee Score", "Short Knee Score" and our logo are our trade marks (names and signs that show who a service comes from). Do not use them without our written permission.</p>
+      <p class="clause" id="c9.3">9.3 <strong>What you may do.</strong> You may:</p>
+      <ul>
+      <li>view the site on any device</li>
+      <li>save or print your own PDF report</li>
+      <li>share your own score, report and personal link with anyone you choose</li>
+      <li>link to any page on the site, if the link is fair and does not suggest we support you.</li>
+      </ul>
+      <p class="clause" id="c9.4">9.4 <strong>What you may not do without our written permission.</strong> You may not:</p>
+      <ul>
+      <li>copy our tests, questions or scoring methods into another website, app, document or product</li>
+      <li>sell or charge for anything taken from the site</li>
+      <li>remove any copyright notice or credit.</li>
+      </ul>
+      <p class="clause" id="c9.5">9.5 <strong>Published tests.</strong> Some tests on the site belong to other people or organisations. We show each one under its own licence (permission from the owner). Each test page shows the citation (who wrote it and where it was published).</p>
+      <ul>
+      <li>Our permission covers showing these tests on this site.</li>
+      <li>It does not pass any permission on to you.</li>
+      <li>If you want to use a published test in your own work, clinic, research or product, you must get permission from its owner. The citation on the test page tells you who that is.</li>
+      </ul>
+      <p class="clause" id="c9.6">9.6 <strong>If you think we have used your work wrongly.</strong> Email <mark class="todo">[CONTACT EMAIL]</mark> and tell us which page. We will look into it quickly.</p>
+      <h2 id="10-showing-our-tests-on-other-websites">10. Showing our tests on other websites</h2>
+      <p class="clause" id="c10.1">10.1 Our tests can be shown inside another website in a frame (a window to our site inside someone else's page).</p>
+      <p class="clause" id="c10.2">10.2 Only websites we have approved in writing may do this.</p>
+      <p class="clause" id="c10.3">10.3 An approved website must:</p>
+      <ul>
+      <li>show the whole test, including the disclaimer</li>
+      <li>not change, hide or cover any part of it</li>
+      <li>not record what you type</li>
+      <li>not say or suggest that the test is its own.</li>
+      </ul>
+      <p class="clause" id="c10.4">10.4 We can take back our approval at any time.</p>
+      <p class="clause" id="c10.5">10.5 When you use a test inside another website, these terms and our disclaimer still apply to the test. The other website's own terms and privacy policy apply to the rest of that website.</p>
+      <h2 id="11-links-to-other-websites-and-businesses-connected-to-us">11. Links to other websites, and businesses connected to us</h2>
+      <p class="clause" id="c11.1">11.1 The site links to other websites. Some are run by other people, such as doi.org and PubMed, where you can read the research behind a test. We do not control those websites. We are not responsible for what they say or do.</p>
+      <p class="clause" id="c11.2">11.2 Some links go to businesses connected to us. We want to be open about this.</p>
+      <div class="table-scroll"><table><thead><tr><th>Website</th><th>Who runs it</th><th>What it does</th><th>How it is connected to us</th></tr></thead><tbody><tr><td>mykneescan.com (OmKneeScan)</td><td>MyKneeScan Ltd, company number 17320006</td><td>Books private knee MRI scans that you pay for</td><td>[CONNECTION TO US, FOR EXAMPLE "It is the same company as us" OR "It is a sister company with the same owners"]</td></tr><tr><td>kneelens.com</td><td><mark class="todo">[WHO RUNS IT]</mark></td><td><mark class="todo">[WHAT IT DOES]</mark></td><td><mark class="todo">[CONNECTION TO US]</mark></td></tr><tr><td>chinmaygupte.com</td><td><mark class="todo">[WHO RUNS IT]</mark></td><td>Dr Gupte's own website about his clinical work</td><td>Dr Gupte is our clinical lead</td></tr><tr><td>sportshealing.com</td><td><mark class="todo">[WHO RUNS IT]</mark></td><td><mark class="todo">[WHAT IT DOES]</mark></td><td><mark class="todo">[CONNECTION TO US]</mark></td></tr></tbody></table></div>
+      <p class="clause" id="c11.3">11.3 <strong>Scores under 60.</strong> If your score is under 60, the site shows the line "Consider a clinical review that may result in a knee scan", with a link to mykneescan.com. Please understand:</p>
+      <ul>
+      <li>The line is general guidance. It is not advice that you personally need a scan.</li>
+      <li>The link is to a paid service run by a business connected to us. It is a form of advertising.</li>
+      <li>You do not have to use it. You can speak to your GP or any health professional, or choose any provider you like.</li>
+      <li>[PAYMENT STATEMENT, FOR EXAMPLE "We are not paid for sending you there" OR "We may be paid if you book through this link"]</li>
+      </ul>
+      <p class="clause" id="c11.4">11.4 If you buy anything from a connected business, your contract is with that business. Its own terms and privacy policy apply, not these.</p>
+      <p class="clause" id="c11.5">11.5 Links to mykneescan.com and kneelens.com carry a short tag. The tag tells that website you came from mykneescore.com. Our privacy policy explains this.</p>
+      <h2 id="12-keeping-the-site-running-and-changing-it">12. Keeping the site running, and changing it</h2>
+      <p class="clause" id="c12.1">12.1 We take reasonable care (we do our best) to keep the site working and accurate.</p>
+      <p class="clause" id="c12.2">12.2 We do not promise that the site will always be available, or that it will be free from faults.</p>
+      <p class="clause" id="c12.3">12.3 We may change, pause or close the site, or any test on it, at any time. We do not have to tell you first.</p>
+      <p class="clause" id="c12.4">12.4 We may change a test, its questions or how it is scored. If we do, a new score may not compare fairly with an old one. Each test shows its version.</p>
+      <p class="clause" id="c12.5">12.5 We do not keep your scores. If you lose your PDF report or your personal link, we cannot get them back for you.</p>
+      <h2 id="13-our-responsibility-to-you">13. Our responsibility to you</h2>
+      <p class="clause" id="c13.1">13.1 <strong>What we never limit.</strong> Nothing in these terms or in the disclaimer excludes or limits (removes or reduces) our liability (legal responsibility) for:</p>
+      <ul>
+      <li>death or personal injury caused by our negligence (carelessness)</li>
+      <li>fraud or fraudulent misrepresentation (lying to you, or misleading you on purpose)</li>
+      <li>anything else the law does not allow us to exclude or limit.</li>
+      </ul>
+      <p class="clause" id="c13.2">13.2 <strong>Your legal rights.</strong> These terms do not affect your statutory rights (your legal rights as a consumer). For free advice about your rights, contact Citizens Advice, Advice Direct Scotland or Consumerline in Northern Ireland.</p>
+      <p class="clause" id="c13.3">13.3 <strong>What we promise.</strong> We will use reasonable care and skill in running the site.</p>
+      <p class="clause" id="c13.4">13.4 <strong>What we do not promise.</strong> We do not warrant (promise) that:</p>
+      <ul>
+      <li>the site is complete, correct or up to date</li>
+      <li>a score fits your own situation</li>
+      <li>a score will match what a health professional finds.</li>
+      </ul>
+      <p class="clause" id="c13.5">13.5 <strong>Damage to your device.</strong> If the site damages your device or other digital content of yours, and this is because we did not use reasonable care and skill, we will either repair the damage or pay you compensation.</p>
+      <p class="clause" id="c13.6">13.6 <strong>What we are not responsible for.</strong> The site is free, and it gives general information only. So, apart from what clauses 13.1 and 13.5 say, we are not liable for:</p>
+      <ul>
+      <li>loss or harm that comes from relying on a score instead of advice from a qualified health professional</li>
+      <li>loss that neither you nor we could have expected when you used the site</li>
+      <li>loss caused by something outside our reasonable control, such as a failure of the internet or of the company that hosts the site</li>
+      <li>anything another website does or says. A connected business in clause 11 is responsible to you under its own terms.</li>
+      </ul>
+      <p class="clause" id="c13.7">13.7 <strong>Business use.</strong> The site is for personal use. If you use it for a business, we are not liable to you for loss of profit, loss of business, business interruption or loss of business opportunity.</p>
+      <h2 id="14-your-information">14. Your information</h2>
+      <p class="clause" id="c14.1">14.1 Your answers and your score stay on your device. We do not collect, store or send them.</p>
+      <p class="clause" id="c14.2">14.2 Our privacy policy gives the full detail, including what the companies that host the site and supply its fonts can see. Read it at <a href="privacy.html">mykneescore.com/privacy.html</a>.</p>
+      <h2 id="15-changes-to-these-terms">15. Changes to these terms</h2>
+      <p class="clause" id="c15.1">15.1 We may change these terms. The version number and date at the top will change when we do.</p>
+      <p class="clause" id="c15.2">15.2 The terms that apply to you are the ones on the site on the day you use it.</p>
+      <p class="clause" id="c15.3">15.3 We have no way to contact you, because we do not collect your details. Please check this page from time to time.</p>
+      <h2 id="16-which-law-applies-and-where-claims-are-heard">16. Which law applies and where claims are heard</h2>
+      <p class="clause" id="c16.1">16.1 These terms are governed by the law of England and Wales (English law applies).</p>
+      <p class="clause" id="c16.2">16.2 You can bring a claim against us in the courts of England and Wales.</p>
+      <p class="clause" id="c16.3">16.3 If you live in Scotland, you can bring a claim in the Scottish courts instead. If you live in Northern Ireland, you can bring a claim in the Northern Irish courts instead.</p>
+      <p class="clause" id="c16.4">16.4 If we ever bring a claim against you, we will do so only in the courts of the part of the United Kingdom where you live.</p>
+      <p class="clause" id="c16.5">16.5 If you live in Scotland or Northern Ireland, you also keep any consumer protection your local law gives you that cannot be removed by agreement.</p>
+      <p class="clause" id="c16.6">16.6 The site is meant for people in the United Kingdom. If you use it from another country, the law of that country may give you extra rights. These terms do not remove them.</p>
+      <h2 id="17-other-points">17. Other points</h2>
+      <p class="clause" id="c17.1">17.1 If a court decides that part of these terms is not valid, the rest still applies.</p>
+      <p class="clause" id="c17.2">17.2 If we do not enforce a right straight away, we can still enforce it later.</p>
+      <p class="clause" id="c17.3">17.3 These terms are between you and us. No other person has a right to enforce them, with one exception. Dr Gupte and the people who work for us are protected by clauses 4 and 13 in the same way that we are.</p>
+      <h2 id="18-contact-and-complaints">18. Contact and complaints</h2>
+      <p class="clause" id="c18.1">18.1 To ask a question or make a complaint, email <mark class="todo">[CONTACT EMAIL]</mark> or write to us at <mark class="todo">[REGISTERED OFFICE ADDRESS]</mark>.</p>
+      <p class="clause" id="c18.2">18.2 We will reply within <mark class="todo">[NUMBER]</mark> working days.</p>
+      <p class="clause" id="c18.3">18.3 We cannot give you medical advice by email. Please do not send us details about your health.</p>
+      <p class="clause" id="c18.4">18.4 A complaint about your personal information is handled under our privacy policy.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>&copy; 2026 mykneescore.com</p>
+    <p><a href="index.html#quiz">Take the test</a> &middot; <a href="track-progress.html#meaning">Score guide</a> &middot; <a href="advanced/index.html">Advanced scores</a> &middot; <a href="#top">Back to top</a></p>
+    <p class="foot-find">Our sites: <a href="https://mykneescan.com/?utm_source=mykneescore&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">mykneescan.com</a> &middot; <a href="https://kneelens.com/?utm_source=mykneescore&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">kneelens.com</a></p>
+    <p class="foot-find">Find me: <a href="https://chinmaygupte.com" target="_blank" rel="noopener">chinmaygupte.com</a> &middot; <a href="https://sportshealing.com" target="_blank" rel="noopener">sportshealing.com</a></p>
+    <p class="foot-find"><a href="terms.html">Terms of service</a> &middot; <a href="privacy.html">Privacy policy</a></p>
+    <p class="foot-version">Page updated 29 December 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -181,12 +181,14 @@ let seed = 7; const rand = () => (seed = (seed * 1664525 + 1013904223) % 4294967
     checks++;
     if (!gated || !stillGated || !open) { fails++; console.log("DISCLAIMER GATE (quick)", gated, stillGated, open); }
 
-    await page.goto(BASE + "sk11.html");
-    const toolGated = await page.evaluate(() => document.getElementById("toolApp").hidden && !!document.querySelector(".mks-disc"));
+    // SK15 replaced the SK11 calculator on 4 Dec 2026. Its test must be gated too.
+    await page.goto(BASE + "sk15.html");
+    await page.click("[data-open-quiz]");
+    const sk15Gated = await page.evaluate(() => !!document.querySelector("#quizApp .mks-disc") && document.querySelector("#quizApp .q-stage > .wrap").hidden);
     await accept(page);
-    const toolOpen = await page.evaluate(() => !document.getElementById("toolApp").hidden);
+    const sk15Open = await page.evaluate(() => !document.querySelector(".mks-disc"));
     checks++;
-    if (!toolGated || !toolOpen) { fails++; console.log("DISCLAIMER GATE (SK11)", toolGated, toolOpen); }
+    if (!sk15Gated || !sk15Open) { fails++; console.log("DISCLAIMER GATE (SK15)", sk15Gated, sk15Open); }
 
     await page.goto(BASE + "../index.html");
     await page.click(".hero-actions [data-open-quiz]");
