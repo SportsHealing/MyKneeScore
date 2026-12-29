@@ -282,6 +282,7 @@ section.paper { background: var(--paper); border-block: 1px solid var(--line); }
 .scale input:checked + label { background: var(--green-ink); border-color: var(--green-ink); color: var(--gold-pale); font-weight: 600; }
 .scale input:focus-visible + label { outline: 3px solid var(--gold); outline-offset: 2px; }
 .scale-ends { max-width: calc(var(--n) * 3.4rem); display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--muted); margin-top: 0.35rem; }
+.scale.q-scale label { padding: 0.75rem 0.2rem; }
 .live { position: sticky; top: 5.5rem; background: var(--green-deep); color: var(--ivory); border-radius: 16px; padding: 1.4rem; text-align: center; }
 .live .eyebrow { color: var(--gold-pale); }
 .live .dial { width: 200px; }

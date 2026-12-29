@@ -230,6 +230,48 @@ const PEDI_IKDC_QUESTIONS = [
 // Unscored 0 to 10 answers become text ("Rated 7 out of 10") so the engine skips them
 PEDI_IKDC_QUESTIONS.find(q => q.id === 20).options.forEach(o => { o.value = "Rated " + o.value + " out of 10"; });
 
+// KS5 (Knee Sleep): each answer counts 0 to 4, with 4 for the best answer
+const ks5Options = (some, severe) => [
+  { value: "4", label: "Not at all" },
+  { value: "3", label: "Some days" },
+  { value: "2", label: "Most days" },
+  { value: "1", label: some },
+  { value: "0", label: severe },
+];
+const KS5_QUESTIONS = [
+  { id: 1, text: "Does your knee wake you up at night when you’re sleeping?", options: ks5Options("Some pain every day", "Severe pain every day") },
+  { id: 2, text: "Do you have knee pain which stops you from falling asleep?", options: ks5Options("Some pain every day", "Severe pain every day") },
+  { id: 3, text: "Do you get pain when you twist or turn in your sleep?", options: ks5Options("Some pain every day", "Severe pain every day") },
+  { id: 4, text: "Do you wake up in the morning with a painful or stiff knee that lasts for more than 20 minutes?", options: ks5Options("Some pain or stiffness every day", "Severe pain or stiffness every day") },
+  { id: 5, text: "Do you have to put a pillow underneath or to the side of your knee to sleep comfortably?", options: ks5Options("Some discomfort every day", "Severe discomfort every day") },
+];
+
+// SK15 (Short Knee 15), owner 2026-12-04: SK11 questions 1 to 10 word for word, then all 5 KS5
+// questions. SK11's own sleep question is left out. Every question counts the same: each is
+// out of 10, so the KS5 answers (0 to 4) are scaled to 0, 2.5, 5, 7.5 and 10.
+const SK11_TEXT = [
+  "How comfortable is your knee during usual activities?",
+  "How free is your knee from stiffness when first moving after rest?",
+  "How little swelling do you have after activity?",
+  "How stable does your knee feel (no giving way)?",
+  "How well can you walk long distances on level ground?",
+  "How easily can you manage stairs (one flight)?",
+  "How easily can you kneel or squat?",
+  "How free is your knee from mechanical symptoms (catching/locking)?",
+  "What is your current activity level?",
+  "Overall, how good does your knee function feel today?",
+];
+const SK15_QUESTIONS = [
+  ...SK11_TEXT.map((text, i) => ({
+    id: i + 1, type: "scale", section: "Knee function", text, lowLabel: "0 = worst", highLabel: "10 = best",
+    options: Array.from({ length: 11 }, (_, v) => ({ value: String(v), label: v + " out of 10" })),
+  })),
+  ...KS5_QUESTIONS.map((q, i) => ({
+    id: 11 + i, section: "Sleep", text: q.text,
+    options: q.options.map(o => ({ value: String(Number(o.value) * 2.5), label: o.label })),
+  })),
+];
+
 export const LOCAL_SCORES = [
   {
     id: "lk32",
@@ -272,6 +314,53 @@ export const LOCAL_SCORES = [
       { label: "Female health score", ids: FK_EXTRA.filter(q => q.scored !== false).map(q => q.id) },
     ],
     ...SHARED,
+  },
+  {
+    // Replaces SK11 on the hub, in the same place. Old SK11 links forward here.
+    id: "sk15",
+    replaces: "sk11",
+    name: "SK15 (Short Knee)",
+    fullName: "mykneescore Short Knee - SK15",
+    acronym: "SK15",
+    questions: 15,
+    completionTime: "3-4 min",
+    subscales: ["Knee function", "Sleep"],
+    description: "A short 15-question knee score. Ten questions on how your knee feels and works, and five on how your knee affects your sleep. Gives one score out of 100.",
+    whatItMeasures: "Comfort, stiffness, swelling, stability, walking, stairs, kneeling or squatting, catching or locking, activity level and overall knee function, plus how your knee affects falling asleep, waking at night, turning in your sleep, morning pain or stiffness, and needing a pillow to sleep comfortably.",
+    whoItsFor: "Anyone with a knee problem who wants a quick overall score that includes sleep. Useful before and after treatment or surgery.",
+    typicalUse: "Quick clinical check, digital follow-up and tracking progress over time.",
+    strengths: ["Quick to complete (about 3 to 4 minutes)", "Covers knee function and knee-related sleep in one score", "Every question counts the same", "Free to use"],
+    limitations: ["Awaiting validation: no published reliability, validity or responsiveness data yet", "No MCID or normative data yet", "Not directly comparable with SK11 scores"],
+    scoringInterpretation: "0 = severe problems, 100 = no problems. Every question counts the same. Questions 1 to 10 are answered from 0 to 10. The five sleep answers count 0, 2.5, 5, 7.5 or 10. The total is shown out of 100. Not yet validated, so treat the result as a guide.",
+    questionSet: [...SK15_QUESTIONS, ...ABOUT_YOU],
+    parts: [{ label: "Score", ids: SK15_QUESTIONS.map(q => q.id) }],
+    ...SHARED,
+  },
+  {
+    // Our Knee Sleep Score. Replaces the research export's version: questions 1, 3, 4 and 5
+    // reworded by the owner, signed off by Dr Gupte (2026-12-04). Scoring unchanged.
+    id: "ks6",
+    name: "KS5 (Knee Sleep)",
+    fullName: "mykneescore Knee Sleep Score - KS5",
+    acronym: "KS5",
+    category: "General Knee",
+    questions: 5,
+    completionTime: "1 min",
+    subscales: ["Single composite score"],
+    description: "UNVALIDATED. A brief 5-item measure of how knee problems affect sleep. Developed to address the under-assessment of sleep in knee surgery trials (only 0.4% of 501 RCTs used a sleep-specific PROM).",
+    whatItMeasures: "How often your knee wakes you at night, stops you falling asleep or hurts when you twist or turn in your sleep, morning pain or stiffness lasting more than 20 minutes, and needing a pillow under or beside your knee to sleep comfortably (Not at all / Some days / Most days / Some pain every day / Severe pain every day).",
+    whoItsFor: "Patients before and after knee surgery, especially knee replacement, where sleep disturbance is linked to pain, function and satisfaction.",
+    typicalUse: "Exploratory secondary outcome, clinical monitoring of post-operative sleep, pilot data collection.",
+    strengths: ["Very brief (about 1 minute)", "Knee-specific sleep focus not covered by KOOS, WOMAC, OKS or KSS", "Can be added alongside any knee score"],
+    limitations: ["UNVALIDATED - no published reliability, validity or responsiveness data", "Not a substitute for validated sleep measures such as the PSQI", "No MCID or normative data"],
+    validationLevel: "Unvalidated",
+    scoringRange: {"min": 0, "max": 100},
+    scoringDirection: "higher_better",
+    scoringInterpretation: "0-100 score (sum of 5 items scored 0-4 / 20 x 100). Higher = better sleep. No validated thresholds - interpret with caution.",
+    licenseType: "Free",
+    licenseDetails: "Free for clinical and research use via mykneescore platform",
+    citation: "mykneescore development team. 2026. Unvalidated - not yet evaluated.",
+    questionSet: KS5_QUESTIONS,
   },
   {
     // Published score (not ours), on the Paediatrics page. Replaces the research
