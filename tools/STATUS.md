@@ -92,6 +92,7 @@ Update it at the end of every piece of work.
 
 ## Open questions
 Questions waiting on the owner. Resume any of these when the owner asks. Remove a line once it is answered.
+- To do (29 Dec): Dr Gupte to do a fuller review of the new version (test.mykneescore.com), including the WOMET, BPII and ACL-RSI citations. Owner to be reminded 30 Dec.
 - Dr Gupte: fuller review of test.mykneescore.com still to come (quick review OK, reported 29 Dec). Include the WOMET, BPII and ACL-RSI citations, which are not yet confirmed as checked.
 - To do (asked 23 Dec): review the contact details in the Google Cloud project `MyKneeScore` and change the email. Check both the user support email (users see it) and the developer contact email. Do this before the sign-in app is published.
 - Owner chose (15 Oct) to move this file to a private repo. Waiting for the repo to be created.
@@ -153,3 +154,4 @@ Questions waiting on the owner. Resume any of these when the owner asks. Remove 
 - 2026-12-23: PR 3 merged in the fork. Owner: contact is the team Gmail for now (change later); no saved results of importance on the old address. Contact change pushed to the fork branch, not merged. CHECK with Dr Gupte: a review (web search snippets only, not verified against doi.org or PubMed) suggests the WOMET DOI is wrong (suggested 10.1097/JSM.0b013e31814c3e15) and the BPII and ACL-RSI citations may name the wrong papers. These citations are on the live site too. Also confirm permission to reproduce the scores marked Free.
 - 2026-12-23: Fork PR 4 merged and published on test.mykneescore.com: team contact email, one credit line on Terms. Domain not switched.
 - 2026-12-29: Owner reports Dr Gupte says the test site is OK after a quick review, with a more thorough review to follow soon. Domain not switched. Owner asked about adding the Google sign-in features to mykneescan.com.
+- 2026-12-29: Owner reports Dr Gupte says the new version is OK after a quick review, with a more thorough review to follow soon. Domain not switched; owner approval for the switch not yet given.
