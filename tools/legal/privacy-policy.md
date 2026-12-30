@@ -1,3 +1,17 @@
+<!--
+REVIEW NEEDED AS SOON AS POSSIBLE. Reviewer: Amirah (amirah@mykneescore.com).
+This document was drafted by an AI legal review agent and published on
+30 December 2026 before a solicitor had checked it.
+Still to do:
+- Solicitor to check the whole document.
+- Clause 1.1: confirm ICO registration ZA005873 is current and covers this site.
+- Clause 13.6: confirm emails are deleted after 3 years.
+- Clause 15.2: confirm privacy complaints are acknowledged within 30 days.
+Full checklist: the URGENT section at the top of tools/STATUS.md.
+This note is for the team. build.py leaves it out of the public page.
+Delete it when the review is finished.
+-->
+
 # Privacy policy
 
 **Version:** 1.0

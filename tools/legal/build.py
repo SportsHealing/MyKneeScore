@@ -19,6 +19,7 @@ def inline(t):
     t=re.sub(r"(\[[A-Z][A-Z0-9 ,.:'()/-]{2,}\])",r'<mark class="todo">\1</mark>',t)
     return t
 def md(text):
+    text=re.sub(r"<!--.*?-->\s*","",text,flags=re.S)  # team notes stay out of the public page
     out=[]; lines=text.split("\n"); i=0; inlist=False; title=None
     def close():
         nonlocal inlist

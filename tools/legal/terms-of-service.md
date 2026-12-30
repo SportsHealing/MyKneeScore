@@ -1,3 +1,20 @@
+<!--
+REVIEW NEEDED AS SOON AS POSSIBLE. Reviewer: Amirah (amirah@mykneescore.com).
+This document was drafted by an AI legal review agent and published on
+30 December 2026 before a solicitor had checked it.
+Still to do:
+- Solicitor to check the whole document.
+- Dr Gupte to sign off clauses 4 and 6.
+- Clause 1.2: VAT number left out for now. Add it if the company is VAT registered.
+- Clause 11.2: confirm Dr Gupte is the founder of MyKneeScan Ltd.
+- Clause 11.3: does the company, or anyone connected to it, receive money when a
+  visitor books a scan? If so, say so here.
+- Clause 18.2: confirm replies within 10 working days.
+Full checklist: the URGENT section at the top of tools/STATUS.md.
+This note is for the team. build.py leaves it out of the public page.
+Delete it when the review is finished.
+-->
+
 # Terms of service
 
 **Version:** 1.0
