@@ -1,7 +1,7 @@
 # Terms of service
 
 **Version:** 1.0
-**Last updated:** [DATE]
+**Last updated:** 30 December 2026
 **Website:** mykneescore.com
 
 These terms are the rules for using mykneescore.com. Please read them. If you are under 18, ask a parent or guardian (an adult responsible for you) to read them with you.
@@ -18,15 +18,14 @@ These terms are the rules for using mykneescore.com. Please read them. If you ar
 
 ## 1. Who we are
 
-1.1 mykneescore.com is run by [OPERATOR LEGAL NAME] ("we", "us", "our").
+1.1 mykneescore.com is run by Sports Healing Ltd ("we", "us", "our").
 
 1.2 We are a company registered in England and Wales.
-- Company number: [COMPANY NUMBER]
-- Registered office (our official address): [REGISTERED OFFICE ADDRESS]
-- Email: [CONTACT EMAIL]
-- VAT number: [VAT NUMBER, OR DELETE THIS LINE IF NOT VAT REGISTERED]
+- Company number: 05540087
+- Registered office (our official address): Woodlands Grange, Woodlands Lane, Bradley Stoke, Bristol, BS32 4JY
+- Email: amirah@mykneescore.com
 
-1.3 Our clinical lead is Dr Chinmay Gupte, a consultant knee surgeon. He is registered with the General Medical Council (GMC number [GMC NUMBER]).
+1.3 Our clinical lead is Dr Chinmay Gupte, a consultant knee surgeon. He is registered with the General Medical Council (GMC number 4342319).
 
 1.4 "The site" means mykneescore.com and every page and test on it. "You" means the person using the site.
 
@@ -146,12 +145,11 @@ These terms are the rules for using mykneescore.com. Please read them. If you ar
 - sell or charge for anything taken from the site
 - remove any copyright notice or credit.
 
-9.5 **Published tests.** Some tests on the site belong to other people or organisations. We show each one under its own licence (permission from the owner). Each test page shows the citation (who wrote it and where it was published).
-- Our permission covers showing these tests on this site.
-- It does not pass any permission on to you.
+9.5 **Published tests.** Some tests on the site belong to other people or organisations. Each test page shows the citation (who wrote it and where it was published) and what we know about its licence (the owner's permission).
+- Showing a test here does not pass any permission on to you.
 - If you want to use a published test in your own work, clinic, research or product, you must get permission from its owner. The citation on the test page tells you who that is.
 
-9.6 **If you think we have used your work wrongly.** Email [CONTACT EMAIL] and tell us which page. We will look into it quickly.
+9.6 **If you think we have used your work wrongly.** Email amirah@mykneescore.com and tell us which page. We will look into it quickly.
 
 ## 10. Showing our tests on other websites
 
@@ -177,16 +175,16 @@ These terms are the rules for using mykneescore.com. Please read them. If you ar
 
 | Website | Who runs it | What it does | How it is connected to us |
 |---|---|---|---|
-| mykneescan.com (OmKneeScan) | MyKneeScan Ltd, company number 17320006 | Books private knee MRI scans that you pay for | [CONNECTION TO US, FOR EXAMPLE "It is the same company as us" OR "It is a sister company with the same owners"] |
-| kneelens.com | [WHO RUNS IT] | [WHAT IT DOES] | [CONNECTION TO US] |
-| chinmaygupte.com | [WHO RUNS IT] | Dr Gupte's own website about his clinical work | Dr Gupte is our clinical lead |
-| sportshealing.com | [WHO RUNS IT] | [WHAT IT DOES] | [CONNECTION TO US] |
+| mykneescan.com (OmKneeScan) | MyKneeScan Ltd, company number 17320006 | Books private knee MRI scans that you pay for | A separate company. Dr Gupte, our clinical lead, is its founder |
+| kneelens.com | OmKneeHealth | Knee health information, supplements and braces | A sister website set up by our team |
+| chinmaygupte.com | Sports Healing Ltd | Dr Gupte's own website about his clinical work | It is the same company as us |
+| sportshealing.com | Sports Healing Ltd | Information about our knee and sports injury clinic | It is the same company as us |
 
 11.3 **Scores under 60.** If your score is under 60, the site shows the line "Consider a clinical review that may result in a knee scan", with a link to mykneescan.com. Please understand:
 - The line is general guidance. It is not advice that you personally need a scan.
 - The link is to a paid service run by a business connected to us. It is a form of advertising.
 - You do not have to use it. You can speak to your GP or any health professional, or choose any provider you like.
-- [PAYMENT STATEMENT, FOR EXAMPLE "We are not paid for sending you there" OR "We may be paid if you book through this link"]
+- We, or people connected to us, may benefit financially if you book a scan.
 
 11.4 If you buy anything from a connected business, your contract is with that business. Its own terms and privacy policy apply, not these.
 
@@ -268,9 +266,9 @@ These terms are the rules for using mykneescore.com. Please read them. If you ar
 
 ## 18. Contact and complaints
 
-18.1 To ask a question or make a complaint, email [CONTACT EMAIL] or write to us at [REGISTERED OFFICE ADDRESS].
+18.1 To ask a question or make a complaint, email amirah@mykneescore.com or write to us at Woodlands Grange, Woodlands Lane, Bradley Stoke, Bristol, BS32 4JY.
 
-18.2 We will reply within [NUMBER] working days.
+18.2 We will reply within 10 working days.
 
 18.3 We cannot give you medical advice by email. Please do not send us details about your health.
 

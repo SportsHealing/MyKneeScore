@@ -1,7 +1,7 @@
 # Privacy policy
 
 **Version:** 1.0
-**Last updated:** [DATE]
+**Last updated:** 30 December 2026
 **Website:** mykneescore.com
 
 This policy explains what happens to your information when you use mykneescore.com. If you are under 18, you may want to read it with a parent or guardian (an adult responsible for you).
@@ -13,16 +13,16 @@ This policy explains what happens to your information when you use mykneescore.c
 - We do not use cookies (small files a website can save on your device).
 - We do not use analytics (tools that count or follow visitors), adverts or tracking.
 - You do not need an account.
-- Two other companies help show you our pages. GitHub hosts the site (keeps its files and sends them to you). Google supplies two fonts (the letter styles). Each one receives your IP address (the number that identifies your internet connection) when a page loads.
+- One other company helps show you our pages. GitHub hosts the site (keeps its files and sends them to you). It receives your IP address (the number that identifies your internet connection) when a page loads.
 - If you email us, we receive your email. That is the only time we hold information about you.
 
 ## 1. Who we are
 
-1.1 mykneescore.com is run by [OPERATOR LEGAL NAME] ("we", "us", "our").
-- Company number: [COMPANY NUMBER]
-- Registered office (our official address): [REGISTERED OFFICE ADDRESS]
-- Email for privacy questions: [PRIVACY CONTACT EMAIL]
-- Registration number with the Information Commission (the UK privacy regulator, also called the ICO): [ICO REGISTRATION NUMBER]
+1.1 mykneescore.com is run by Sports Healing Ltd ("we", "us", "our").
+- Company number: 05540087
+- Registered office (our official address): Woodlands Grange, Woodlands Lane, Bradley Stoke, Bristol, BS32 4JY
+- Email for privacy questions: amirah@mykneescore.com
+- Registration number with the Information Commission (the UK privacy regulator, also called the ICO): ZA005873
 
 1.2 We are the controller (the organisation legally responsible) for the small amount of personal data (information about a living person who can be identified) described in this policy.
 
@@ -57,36 +57,29 @@ This policy explains what happens to your information when you use mykneescore.c
 
 3.5 **Shared devices.** If you use a shared or public device, close the page when you finish. Take care where you save your PDF. If you opened a personal link, clear the browser's history.
 
-## 4. What other companies receive when a page loads
+## 4. What our hosting company receives when a page loads
 
-4.1 A website cannot reach you unless your device asks for it. That request always carries some technical details. Two companies receive these details when you open our pages.
+4.1 A website cannot reach you unless your device asks for it. That request always carries some technical details.
 
-| Company | What it does for us | What it receives | Why |
-|---|---|---|---|
-| GitHub, Inc. (part of Microsoft), USA. Service: GitHub Pages | Hosts the site | Your IP address, the page asked for, the date and time, and details of your browser and device | To send you the page, and to keep its service secure |
-| Google (Google Fonts) | Supplies two fonts used on our pages | Your IP address, the font asked for, details of your browser, and the address of the page that asked for the font | To send you the font, and to keep its service secure |
+4.2 Our site is hosted by GitHub, Inc. (part of Microsoft), USA, through a service called GitHub Pages. When you open a page, GitHub receives your IP address, the page asked for, the date and time, and details of your browser and device. It uses them to send you the page and to keep its service secure.
 
-4.2 Neither company receives your answers, your score or anything you type.
+4.3 GitHub does not receive your answers, your score or anything you type.
 
-4.3 GitHub may keep a log (a record) of visits. We cannot see GitHub's logs. We cannot see Google's records.
+4.4 GitHub may keep a log (a record) of visits. We cannot see it. We have not asked GitHub to identify you.
 
-4.4 We have not asked either company to identify you, and we do not get any report about you from them.
+4.5 GitHub decides how long it keeps its records. Its privacy policy is at https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
 
-4.5 Each company decides how long it keeps its own records. Each has its own privacy policy:
-- GitHub: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
-- Google Fonts: https://developers.google.com/fonts/faq/privacy
+4.6 Our fonts are stored on our own site. No font company receives your details.
 
-4.6 Our website address is looked after by Amazon Web Services (a service called Route 53). It tells the internet where our site lives. It does not receive your answers or score.
+4.7 Our website address is looked after by Amazon Web Services (a service called Route 53). It tells the internet where our site lives. It does not receive your answers or score.
 
 ## 5. Our lawful basis
 
-5.1 The law says we need a lawful basis (a legal reason) to use personal data. We chose the two companies above, so we are responsible for that choice.
+5.1 The law says we need a lawful basis (a legal reason) to use personal data. We chose our hosting company, so we are responsible for that choice.
 
 5.2 Our lawful basis is legitimate interests (a fair and sensible reason that does not override your rights). This is Article 6(1)(f) of the UK GDPR.
 
-5.3 Our reasons are:
-- **Hosting.** A website has to be hosted to work at all. Your IP address is needed to send the page to you.
-- **Fonts.** We want the site to look the same and be easy to read on every device.
+5.3 Our reason is simple. A website has to be hosted to work at all. Your IP address is needed to send the page to you.
 
 5.4 You have the right to object (see clause 14).
 
@@ -94,11 +87,11 @@ This policy explains what happens to your information when you use mykneescore.c
 
 ## 6. Information sent outside the UK
 
-6.1 GitHub and Google are based in the United States. Your IP address may be handled there or in other countries.
+6.1 GitHub is based in the United States. Your IP address may be handled there or in other countries. If you email us, Google stores the email for us and may also handle it there.
 
-6.2 The UK government has decided that US companies on the "UK-US data bridge" list give enough protection for personal data. [CONFIRM BEFORE PUBLISHING: GitHub, Inc. and Google LLC are both on that list.]
+6.2 The UK government has decided that US companies on the "UK-US data bridge" list give enough protection for personal data. GitHub, Inc. and Google LLC are both on that list.
 
-6.3 You can ask us for more information about these protections. Email [PRIVACY CONTACT EMAIL].
+6.3 You can ask us for more information about these protections. Email amirah@mykneescore.com.
 
 ## 7. Cookies and similar technology
 
@@ -142,13 +135,11 @@ This policy explains what happens to your information when you use mykneescore.c
 
 10.2 When you click a link, the other website receives your IP address, like any website you visit. Its own privacy policy then applies.
 
-10.3 Links to mykneescan.com and kneelens.com carry a short tag in the address. This is sometimes called a UTM tag. The tag says:
-- you came from mykneescore.com
-- whether you clicked the link at the bottom of a page or the link on a results page.
+10.3 Links to mykneescan.com and kneelens.com carry a short tag in the address. This is sometimes called a UTM tag. The tag says only that you came from mykneescore.com.
 
-10.4 The tag does not contain your score, your answers or your name.
+10.4 The tag is the same on every link. It does not contain your score, your answers or your name. It does not show whether you took a test.
 
-10.5 The results page link only appears for lower scores. So that tag may suggest to mykneescan.com that your score was low. If you would rather it did not, type mykneescan.com into your browser yourself, or use the link at the bottom of the page.
+10.5 If you would rather not pass on the tag, type the address into your browser yourself.
 
 10.6 mykneescan.com is run by MyKneeScan Ltd (company number 17320006). It is responsible for what it does with the tag and with anything you tell it.
 
@@ -158,7 +149,7 @@ This policy explains what happens to your information when you use mykneescore.c
 
 11.2 The test works the same way there. Your answers and score stay on your device. The website showing the test cannot read them.
 
-11.3 GitHub and Google receive the same technical details as in clause 4. They can also see which website showed you the test.
+11.3 GitHub receives the same technical details as in clause 4. It can also see which website showed you the test.
 
 11.4 The other website's own privacy policy covers everything else on that website.
 
@@ -191,9 +182,9 @@ This policy explains what happens to your information when you use mykneescore.c
 
 13.4 Please do not send us health details. We cannot give medical advice by email. If you do send health details, we will use them only to reply, and then delete them as soon as we can.
 
-13.5 Our email is provided by [EMAIL PROVIDER NAME AND COUNTRY]. It stores our emails for us and acts only on our instructions.
+13.5 Our email is provided by Google (a service called Google Workspace). It stores our emails for us and acts only on our instructions.
 
-13.6 We keep emails for [RETENTION PERIOD, FOR EXAMPLE 12 MONTHS] after the matter is closed. We keep records of privacy requests and complaints for [RETENTION PERIOD, FOR EXAMPLE 3 YEARS]. Then we delete them.
+13.6 We keep emails, and records of privacy requests and complaints, for 3 years. Then we delete them.
 
 13.7 We do not sell your details. We do not add you to a mailing list.
 
@@ -208,7 +199,7 @@ This policy explains what happens to your information when you use mykneescore.c
 - **Portability.** In some cases you can ask for your data in a form you can pass to another organisation. This right does not apply to anything we do at present.
 - **Complaint.** You can complain to us and to the regulator (see clause 15).
 
-14.2 To use a right, email [PRIVACY CONTACT EMAIL]. It is free.
+14.2 To use a right, email amirah@mykneescore.com. It is free.
 
 14.3 We will reply within one month. If your request is complicated, the law lets us take up to two more months. We will tell you if we need that time.
 
@@ -216,11 +207,11 @@ This policy explains what happens to your information when you use mykneescore.c
 
 14.5 Please remember that we do not hold your answers or score. In most cases the honest reply will be that we hold nothing about you, unless you have emailed us.
 
-14.6 For the records held by GitHub or Google, you can also contact those companies directly. Clause 4.5 has the links.
+14.6 For the records held by GitHub, you can also contact GitHub directly. Clause 4.5 has the link.
 
 ## 15. How to complain
 
-15.1 **To us first.** If you think we have used your personal data wrongly, email [PRIVACY CONTACT EMAIL] or write to [REGISTERED OFFICE ADDRESS]. Put "Data protection complaint" in the subject line.
+15.1 **To us first.** If you think we have used your personal data wrongly, email amirah@mykneescore.com or write to Woodlands Grange, Woodlands Lane, Bradley Stoke, Bristol, BS32 4JY. Put "Data protection complaint" in the subject line.
 
 15.2 We will:
 - tell you we have received your complaint within 30 days
@@ -231,7 +222,7 @@ This policy explains what happens to your information when you use mykneescore.c
 15.3 **To the regulator.** You also have the right to complain to the Information Commission (the ICO). It asks people to complain to the organisation first.
 - Website: https://ico.org.uk/make-a-complaint
 - Helpline: 0303 123 1113
-- Post: [ICO POSTAL ADDRESS, COPY FROM ICO.ORG.UK ON THE DAY OF PUBLISHING]
+- Post: Information Commission, 4th Floor, No. 3 Circle Square, 5 Hawkshaw Street, Manchester, M1 7BL
 
 15.4 You can also ask a court to decide.
 
@@ -245,7 +236,7 @@ This policy explains what happens to your information when you use mykneescore.c
 
 17.1 Test answers and scores: we never hold them.
 
-17.2 Visit records at GitHub and Google: those companies set their own periods. We cannot see or delete these records.
+17.2 Visit records at GitHub: GitHub sets its own period. We cannot see or delete these records.
 
 17.3 Emails you send us: see clause 13.6.
 
@@ -255,7 +246,7 @@ This policy explains what happens to your information when you use mykneescore.c
 
 18.2 The site is sent to you over HTTPS (a secure, encrypted connection).
 
-18.3 We keep our email account secure with [SECURITY MEASURES, FOR EXAMPLE "a strong password and two-step sign in"].
+18.3 Google stores our email and encrypts it (scrambles it so other people cannot read it).
 
 18.4 Your PDF, your emails and your personal link are in your hands. Please look after them.
 
@@ -269,6 +260,6 @@ This policy explains what happens to your information when you use mykneescore.c
 
 ## 20. Contact
 
-20.1 Email: [PRIVACY CONTACT EMAIL]
+20.1 Email: amirah@mykneescore.com
 
-20.2 Post: [OPERATOR LEGAL NAME], [REGISTERED OFFICE ADDRESS]
+20.2 Post: Sports Healing Ltd, Woodlands Grange, Woodlands Lane, Bradley Stoke, Bristol, BS32 4JY

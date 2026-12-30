@@ -92,8 +92,8 @@ for src,out,title,desc in [("terms-of-service.md","terms.html","Terms of service
     </div>
   </section>
 </main>'''
-    b=re.sub(r'Page updated [0-9]+ [A-Za-z]+ 2026',"Page updated 29 December 2026",bottom)
-    if 'privacy.html">Privacy policy' not in b:
+    b=re.sub(r'Page updated [0-9]+ [A-Za-z]+ 2026',"Page updated 30 December 2026",bottom)
+    if 'privacy.html">Privacy policy' not in b:  # the shell page's footer normally has it
         k=b.index('    <p class="foot-find">Find me:'); k=b.index("\n",k)+1
         b=b[:k]+'    <p class="foot-find"><a href="terms.html">Terms of service</a> &middot; <a href="privacy.html">Privacy policy</a></p>\n'+b[k:]
     open(out,"w").write(page+main+b)

@@ -139,6 +139,15 @@ for p in text_files():
     if "TO_CONFIRM" in read(p):
         fail("no unconfirmed draft text", "%s contains TO_CONFIRM placeholder text" % p)
 
+# 11. The Privacy policy says no font company sees visitors, and legal pages must never go out half filled.
+check("legal pages are true and complete", "incident: 35 placeholders and Google Fonts, 2026-12-30")
+for p in text_files():
+    if p.endswith((".html", ".css", ".mjs")) and re.search(r"fonts\.(googleapis|gstatic)\.com", read(p)):
+        fail("legal pages are true and complete", "%s loads fonts from Google" % p)
+for p in ["terms.html", "privacy.html"]:
+    if 'class="todo"' in read(p):
+        fail("legal pages are true and complete", "%s has an unfilled placeholder" % p)
+
 print()
 if failures:
     print("FAILED (%d of %d checks):" % (len(failures), checks_run))

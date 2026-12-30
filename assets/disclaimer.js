@@ -13,7 +13,7 @@
 (function () {
   "use strict";
 
-  var VERSION = "1.0, 17 November 2026";
+  var VERSION = "1.1, 30 December 2026";
 
   // Each item: a legal term where needed, then its plain meaning in brackets.
   var SECTIONS = [
@@ -74,6 +74,15 @@
 
   var TICK = "I have read and understood this disclaimer. I accept that my score is general health information, not medical advice or a diagnosis.";
 
+  var AGREE = "By ticking the box you also agree to our Terms of service. Our Privacy policy explains what happens to your information.";
+  // This file sits in /assets/, so the site's top folder is one level up from it
+  var ROOT = document.currentScript ? document.currentScript.src.replace(/assets\/disclaimer\.js.*$/, "") : "/";
+  function agreeHtml() {
+    return esc(AGREE)
+      .replace("Terms of service", '<a href="' + ROOT + 'terms.html" target="_blank" rel="noopener">Terms of service</a>')
+      .replace("Privacy policy", '<a href="' + ROOT + 'privacy.html" target="_blank" rel="noopener">Privacy policy</a>');
+  }
+
   var acceptedAt = null;
   var uid = 0;
 
@@ -103,6 +112,7 @@
     ".mks-disc ul { margin: 0; padding-left: 1.2rem; }" +
     ".mks-disc li { font-size: 1rem; line-height: 1.55; margin-bottom: 0.35rem; }" +
     ".mks-disc .mks-ver { font-size: 0.85rem; color: var(--green-ink); opacity: 0.75; margin: 1rem 0 0; }" +
+    ".mks-disc .mks-agree { margin: 1.1rem 0 0; } .mks-disc .mks-agree a { color: var(--green-ink); }" +
     ".mks-tick { display: flex; gap: 0.9rem; align-items: flex-start; margin-top: 1.3rem; padding: 1rem 1.1rem; border: 2px solid var(--gold); border-radius: 12px; background: var(--paper); cursor: pointer; font-weight: 600; font-size: 1.02rem; line-height: 1.45; color: var(--green-ink); }" +
     ".mks-tick input { flex: none; width: 32px; height: 32px; margin: 0; accent-color: var(--green-ink); cursor: pointer; }" +
     ".mks-tick:focus-within { outline: 3px solid var(--gold); outline-offset: 3px; }" +
@@ -144,6 +154,7 @@
         '<p class="mks-lead">You must read this and tick the box before you take any test on this site.</p>' +
         sectionsHtml("h3") +
         '<p class="mks-ver">Disclaimer version ' + esc(VERSION) + '.</p>' +
+        '<p class="mks-agree">' + agreeHtml() + '</p>' +
         '<label class="mks-tick" for="' + id + '"><input type="checkbox" id="' + id + '"><span>' + esc(TICK) + '</span></label>' +
         '<button type="button" class="mks-go">Start the test</button>' +
         '<p class="mks-err" role="alert"></p>';
@@ -176,7 +187,7 @@
         '<p class="rp-accepted">' + (acceptedAt
           ? "The person taking this test ticked the box to accept this disclaimer on " + esc(when(acceptedAt)) + ", before starting."
           : "This disclaimer applies to this test.") + '</p>' +
-        '<p>Disclaimer version ' + esc(VERSION) + '. Accepted: ' + esc(TICK) + '</p>' +
+        '<p>Disclaimer version ' + esc(VERSION) + '. Accepted: ' + esc(TICK) + ' ' + esc(AGREE) + '</p>' +
         sectionsHtml("h3") + '</div>';
     }
   };
