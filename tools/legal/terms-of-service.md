@@ -176,7 +176,7 @@ These terms are the rules for using mykneescore.com. Please read them. If you ar
 | Website | Who runs it | What it does | How it is connected to us |
 |---|---|---|---|
 | mykneescan.com (OmKneeScan) | MyKneeScan Ltd, company number 17320006 | Books private knee MRI scans that you pay for | A separate company. Dr Gupte, our clinical lead, is its founder |
-| kneelens.com | OmKneeHealth | Knee health information, supplements and braces | A sister website set up by our team |
+| kneelens.com (OmKneeHealth) | Sports Healing Ltd | Knee health information, supplements and braces | It is the same company as us |
 | chinmaygupte.com | Sports Healing Ltd | Dr Gupte's own website about his clinical work | It is the same company as us |
 | sportshealing.com | Sports Healing Ltd | Information about our knee and sports injury clinic | It is the same company as us |
 
@@ -184,7 +184,6 @@ These terms are the rules for using mykneescore.com. Please read them. If you ar
 - The line is general guidance. It is not advice that you personally need a scan.
 - The link is to a paid service run by a business connected to us. It is a form of advertising.
 - You do not have to use it. You can speak to your GP or any health professional, or choose any provider you like.
-- We, or people connected to us, may benefit financially if you book a scan.
 
 11.4 If you buy anything from a connected business, your contract is with that business. Its own terms and privacy policy apply, not these.
 

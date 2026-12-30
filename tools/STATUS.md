@@ -10,12 +10,12 @@ Update it at the end of every piece of work.
 
 Amirah, please check and tick off each point:
 - [ ] Read both pages in full. Arrange a check by the company's solicitor, with the disclaimer (`assets/disclaimer.js`).
-- [ ] You are the named contact. Confirm `amirah@mykneescore.com` receives mail, and that you can reply within 10 working days (Terms 18.2). Privacy complaints must be acknowledged within 30 days.
-- [ ] VAT: the VAT line was left out. If Sports Healing Ltd is VAT registered, send the number.
+- [ ] You are the named contact at `amirah@mykneescore.com` (owner confirmed on 30 Dec that it works). Confirm you can reply within 10 working days (Terms 18.2). Privacy complaints must be acknowledged within 30 days.
+- [ ] VAT: owner chose to leave this out for now (30 Dec). To be reviewed: is Sports Healing Ltd VAT registered? If so, add the number to Terms 1.2.
 - [ ] ICO registration ZA005873 (copied from the sportshealing.com policy): confirm it is current and covers this site.
 - [ ] Emails are kept for 3 years, then deleted (copied from the sportshealing.com policy). Confirm this will happen.
-- [ ] Terms 11.2: confirm who legally runs kneelens.com (shown as "OmKneeHealth"), and that Dr Gupte is the founder of MyKneeScan Ltd.
-- [ ] Terms 11.3 says "We, or people connected to us, may benefit financially if you book a scan." Confirm this is right.
+- [ ] Terms 11.2: confirm Dr Gupte is the founder of MyKneeScan Ltd. (Owner confirmed on 30 Dec that Sports Healing Ltd runs kneelens.com.)
+- [ ] Terms 11.3: the owner chose to leave out any line about payment (30 Dec). To be reviewed: does Sports Healing Ltd, or anyone connected to it, receive money when a visitor books a scan through the mykneescan.com link? If so, the Terms should say so.
 - [ ] Dr Gupte to sign off Terms clauses 4 and 6 and the same-day warning signs in the disclaimer. GMC number shown: 4342319.
 
 To change the wording: edit `tools/legal/*.md`, then run `python3 tools/legal/build.py`. Delete this section when every box is ticked.
