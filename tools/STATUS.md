@@ -1,9 +1,24 @@
 # MyKneeScore: site status (master)
 
-Last updated: 2026-10-15
+Last updated: 2026-12-30
 
 This is the first file to read in any chat about mykneescore.com.
 Update it at the end of every piece of work.
+
+## URGENT: Amirah to review the legal pages as soon as possible
+**https://mykneescore.com/terms.html and https://mykneescore.com/privacy.html went live on 30 December 2026 at the owner's request, BEFORE any solicitor or Amirah had checked them.** They were drafted by an AI legal review agent. The disclaimer before every test (version 1.1) went live with them.
+
+Amirah, please check and tick off each point:
+- [ ] Read both pages in full. Arrange a check by the company's solicitor, with the disclaimer (`assets/disclaimer.js`).
+- [ ] You are the named contact at `amirah@mykneescore.com` (owner confirmed on 30 Dec that it works). Confirm you can reply within 10 working days (Terms 18.2). Privacy complaints must be acknowledged within 30 days.
+- [ ] VAT: owner chose to leave this out for now (30 Dec). To be reviewed: is Sports Healing Ltd VAT registered? If so, add the number to Terms 1.2.
+- [ ] ICO registration ZA005873 (copied from the sportshealing.com policy): confirm it is current and covers this site.
+- [ ] Emails are kept for 3 years, then deleted (copied from the sportshealing.com policy). Confirm this will happen.
+- [ ] Terms 11.2: confirm Dr Gupte is the founder of MyKneeScan Ltd. (Owner confirmed on 30 Dec that Sports Healing Ltd runs kneelens.com.)
+- [ ] Terms 11.3: the owner chose to leave out any line about payment (30 Dec). To be reviewed: does Sports Healing Ltd, or anyone connected to it, receive money when a visitor books a scan through the mykneescan.com link? If so, the Terms should say so.
+- [ ] Dr Gupte to sign off Terms clauses 4 and 6 and the same-day warning signs in the disclaimer. GMC number shown: 4342319.
+
+To change the wording: edit `tools/legal/*.md`, then run `python3 tools/legal/build.py`. Delete this section when every box is ticked.
 
 ## Who can see this file
 - **Website visitors: no.** `_config.yml` leaves `tools/` out of the live site.
@@ -61,7 +76,8 @@ Update it at the end of every piece of work.
 | Female Knee Score: FK43 replaced by the 21 question FK21, old link forwards | Live 20 Oct. Owner approved; owner confirmed Dr Gupte signed off | Done |
 | Remove "Email me a copy"; compact the Short Knee Score breakdown | Live since 21 Oct (PR #15) | Done |
 | Eyebrow label font: owner to choose Jost, Marcellus or Cormorant SC (previews sent 26 Oct). To do. | Paused 31 Oct at owner's request | Owner, then Claude |
-| Knee scan note: even border on both sides (screen and PDF, home and Advanced) | Approved 31 Oct. Going live. | Claude |
+| Knee scan note: even border on both sides (screen and PDF, home and Advanced) | Live since 31 Oct (PR #18) | Done |
+| Disclaimer gate before every test, recorded in the PDF (`assets/disclaimer.js`) | Live 30 Dec (version 1.1). Solicitor and Dr Gupte review still needed, see URGENT above | Amirah |
 
 ## Decisions log
 - 2026-11-10: Text width rule (owner): running text and bullet lists stay at a readable width (about 46em, roughly 85 characters a line); boxes, figures and one or two line notes (e.g. source lines) use the full content width.
@@ -91,6 +107,9 @@ Update it at the end of every piece of work.
 
 ## Open questions
 Questions waiting on the owner. Resume any of these when the owner asks. Remove a line once it is answered.
+- Design review (29 Dec): owner wants no signs of AI generation. Three home page directions are on a Claude design canvas (https://claude.ai/artifact/R93bZR1gdKN2pYvyH7KHvf, private to the owner). Waiting for the owner to pick a direction (labels, body font, steps without cards, highlights without side tabs, shorter copy). Nothing on the site has changed.
+- Audit findings to act on once a direction is chosen (29 Dec): 117 capitalised "eyebrow" labels across 31 pages; coloured edge on cards (3px top on home steps and Advanced hub, 3px left on anatomy, track progress, female and paediatrics cards); 21 card boxes on the home page; home copy still mentions sleep, night pain and "by category". Security: no secrets, no trackers, no storage, tools/ and CLAUDE.md hidden from the site; GitHub Pages sends no security headers, so add a Content-Security-Policy meta tag; the public repo itself shows Claude in 267 commit messages, branch names, CLAUDE.md and the status docs, so a private repo is the only full fix.
+- Disclaimer (17 Nov): MHRA rules on medical device software depend on what the site claims the scores are for, not on a disclaimer. Ask the lawyer or Dinis to confirm the scores stay general information under the UK Medical Devices Regulations 2002.
 - Owner chose (15 Oct) to move this file to a private repo. Waiting for the repo to be created.
 - Phone test (asked 21 Oct): someone to try "Download PDF report" on an iPhone with a test inside a sister site's iFrame. Browsers can limit printing inside frames. Claude cannot test a real phone.
 - First sister site (asked 21 Oct): which site embeds a test first? Attach its repo to the chat and Claude can add the iFrame (links in `tools/EMBED.md`).
@@ -118,6 +137,7 @@ Questions waiting on the owner. Resume any of these when the owner asks. Remove 
 - 2026-10-26: Owner asked for open questions to live in this file so they can be resumed later. Added to Open questions. Three eyebrow label fonts proposed with previews; nothing changed on the site.
 - 2026-10-31: Owner paused the font choice (now a to do in In progress). Knee scan note had a 4px gold left edge and a 1px right edge. Now 1px gold all round, on screen and in the PDF, home and Advanced. No other result box had a one sided border. Awaiting approval.
 - 2026-10-31: Owner approved the even scan note border going live.
+- 2026-10-31: PR #18 merged and live. Checked the live home page and Advanced stylesheet: no one sided border left.
 - 2026-11-07: Owner asked for email and PDF on every score. Rebuilt as one compact "Keep your results" panel on every result: name, Download PDF, then email and Send on one line, one short note. Email still opens the patient's own email app (owner's Option A; nothing stored or sent to us). e2e now checks every score offers both (179/179). Awaiting approval.
 - 2026-11-07: Owner approved the panel going live and is happy for email to keep opening the patient's own email app (no sending service).
 - 2026-11-07: Owner asked for age and sex questions at the end of all six of our own scores (home Short Knee Score, SK11, PK7, KS5, LK32, FK21, FK21 included). "What is your age?" (typed, optional, 1 to 120) and "Are you male or female?" (Male, Female, Prefer not to say). Not scored or numbered; shown on the result, PDF and email. Home: a separate About you step after Q10, so the 10 scored slides and scoring check are unchanged. KS5 gets them via build.mjs. e2e 188/188. Awaiting approval.
@@ -143,3 +163,7 @@ Questions waiting on the owner. Resume any of these when the owner asks. Remove 
 - 2026-12-04: Owner asked to remove PK7 now and reword KS5. PK7 taken off the Advanced hub, sitemap and embed list. Its old page now forwards to the Advanced hub (`REMOVED` in `tools/advanced/build.mjs`). KS5 questions 1, 3, 4 and 5 reworded by the owner, signed off by Dr Gupte (owner). Question 2 kept. Same 5 answers and 0 to 4 scoring. Q4's last two answers now say "pain or stiffness". KS5 now set in `tools/advanced/local-scores.mjs`. House style 10/10, scoring pass, browser test 198 checks, 0 fails (PK7 checks gone).
 - 2026-12-04: PK7 removed and KS5 reworded, live in PR #33. Draft anatomy diagram kept in the branch history, not live.
 - 2026-12-04: Owner asked to replace SK11 with SK15: SK11 questions 1 to 10 word for word, then all 5 KS5 questions. SK11's own sleep question removed. Owner: every question scores the same. Built as a standard score in `tools/advanced/local-scores.mjs` (`replaces: "sk11"`). The 0 to 10 questions show as one row of buttons (new `scale` question type in `app.js`). KS5 answers count 0, 2.5, 5, 7.5 and 10, so each question is out of 10. `engine.js` not changed. Old SK11 links forward to SK15. KS5 kept on its own. Hand check: all 8s and all "Some days" gives 78. House style 10/10, scoring pass, browser test 199 checks, 0 fails. Dr Gupte signed off the questions and equal scoring (owner). Owner approved going live.
+- 2026-11-17: Lawyer asked (via owner) for a full disclaimer before any test. Built `assets/disclaimer.js`: one shared copy used by the home page and every Advanced and Paediatrics score. Bullet points, legal terms with plain meanings in brackets, a large tick box, and a Start button that refuses until the box is ticked. Nothing stored: acceptance lasts until the page is reloaded. Every PDF report now ends with "Disclaimer accepted", the date and time it was ticked, the version and the full text. e2e ticks the box and checks the gate on a quick score, SK11, the home page and the PDF. Research basis: Consumer Rights Act 2015 s62, s65, s68, s69; Unfair Contract Terms Act 1977 s2; negligent misstatement and assumption of responsibility (Hedley Byrne; Patchett v SPATA [2009] EWCA Civ 717); MHRA stand-alone software guidance; CAP Code rule 12.2. Awaiting lawyer and Dr Gupte review.
+- 2026-12-29: Owner asked for a review against signs of AI generation and for security. Researched the common tells, audited live main, and put three design directions on a Claude design canvas for the owner to review. No site change.
+- 2026-12-29: Owner asked for Terms of service and a Privacy policy. A legal review agent drafted both from the owner's lawyer prompt and reviewed its own drafts. Pages built, linked from every footer and the sitemap. Merged main (PK7 removed, SK15 replaces SK11) and added the disclaimer to SK15. Awaiting owner, solicitor and Dr Gupte.
+- 2026-12-30: Owner named Sports Healing Ltd (05540087) as the company and amirah@mykneescore.com as the contact, asked for every placeholder to be filled, and approved merging because the pages are needed urgently. Filled from Companies House, the company's own published policies and the domain's mail records. Fixes: fonts now served from `assets/fonts/` (no visitor detail goes to Google); a line beside the under 60 scan link says it is a paid service run by a connected company; every mykneescan.com and kneelens.com link carries the same tag (`utm_campaign=site`), so the tag no longer hints at a low score, but clicks from results can no longer be told apart from footer clicks; the disclaimer links the Terms and Privacy policy. Company details added to every footer. New house check 11 stops Google Fonts or an unfilled placeholder coming back.
