@@ -1,3 +1,4 @@
+// Changed by SportsHealing from SovereignWebsite's original (Apache 2.0, see licences/NOTICE.txt).
 // Google sign-in and Google Drive for the Short Knee Score. When the test opens, the person is asked once to sign in
 // with Google (one consent: who they are, the site's hidden app data folder and only the files this site makes; Dinis,
 // 13 Dec 2026), or to go on without saving, as on the original site. Once signed in, the card says so and lists their
@@ -156,7 +157,7 @@ async function start() {
     if (gate.hidden) return;
     app.classList.remove('gating');
     gate.hidden = true;
-    const h = app.querySelector('.q-slide.active .q-title');
+    const h = app.querySelector('.mks-disc h2') || app.querySelector('.q-slide.active .q-title'); // the disclaimer comes next (assets/disclaimer.js)
     if (h) h.focus();
   }
   new MutationObserver(() => {

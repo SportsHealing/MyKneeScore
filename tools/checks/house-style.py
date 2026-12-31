@@ -10,7 +10,7 @@ Exit code 0 if everything passes, 1 otherwise.
 """
 import os, re, sys
 
-PAGES = ["index.html", "anatomy.html", "track-progress.html", "female-knee-score.html", "paediatrics.html"]
+PAGES = ["index.html", "anatomy.html", "track-progress.html", "female-knee-score.html", "paediatrics.html", "terms.html", "privacy.html"]
 TEXT_EXT = (".html", ".txt", ".md", ".css", ".js", ".mjs", ".cjs", ".yml", ".sh")
 SKIP_DIRS = {".git", "node_modules", ".github"}
 
@@ -138,6 +138,15 @@ for p in text_files():
         continue
     if "TO_CONFIRM" in read(p):
         fail("no unconfirmed draft text", "%s contains TO_CONFIRM placeholder text" % p)
+
+# 11. The Privacy policy says no font company sees visitors, and legal pages must never go out half filled.
+check("legal pages are true and complete", "incident: 35 placeholders and Google Fonts, 2026-12-30")
+for p in text_files():
+    if p.endswith((".html", ".css", ".mjs")) and re.search(r"fonts\.(googleapis|gstatic)\.com", read(p)):
+        fail("legal pages are true and complete", "%s loads fonts from Google" % p)
+for p in ["terms.html", "privacy.html"]:
+    if 'class="todo"' in read(p):
+        fail("legal pages are true and complete", "%s has an unfilled placeholder" % p)
 
 print()
 if failures:

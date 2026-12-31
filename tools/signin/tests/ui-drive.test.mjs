@@ -67,6 +67,8 @@ async function page(browser, fail, path = '/') {
     const f = join(ROOT, p);
     if (!existsSync(f)) return route.fulfill({ status: 404, body: '' });
     let body = readFileSync(f);
+    // The disclaimer has its own test below; elsewhere it is accepted at once, so each test starts at question 1.
+    if (p === '/assets/disclaimer.js' && !fail.disclaimer) body = body + '\nwindow.MKSDisclaimer.gate = (content, done) => { if (done) done(); };';
     return route.fulfill({ status: 200, contentType: TYPES[extname(f)] || 'application/octet-stream', body });
   });
   // Requests to Google in the tests that ask for them (fail.net): slowed by fail.netDelay, or failed.
@@ -141,6 +143,19 @@ test('Drive panel flows in the browser', { skip: !chromium && 'Playwright is not
       await pg.click('#driveSave');
       await pg.waitForFunction(() => window.__drive.saved.length === 1);
       assert.equal(await pg.textContent('#driveMsg'), 'Saved to your Google Drive.');
+    });
+    await t.test('after the sign-in card, the disclaimer must be ticked before question 1', async () => {
+      const pg = await page(browser, { disclaimer: true });
+      await pg.click('[data-open-quiz]');
+      await pg.click('#driveGateSkip');
+      await pg.locator('.mks-disc h2').waitFor();
+      assert.equal(await pg.evaluate(() => document.activeElement.closest('.mks-disc') !== null), true);
+      assert.equal(await pg.locator('.q-slide.active').isVisible(), false);
+      await pg.click('.mks-go');
+      assert.equal(await pg.locator('.q-slide.active').isVisible(), false, 'not without the tick');
+      await pg.check('.mks-tick input'); await pg.click('.mks-go');
+      assert.equal(await pg.locator('.q-slide.active').isVisible(), true);
+      await pg.context().close();
     });
     await t.test('inside another site\'s frame, sign-in stays off and the test still works', async () => {
       const pg = await page(browser, {});

@@ -3,33 +3,501 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<meta name="referrer" content="no-referrer">
-<title>Privacy | My Knee Score</title>
-<meta name="description" content="What My Knee Score keeps, where it keeps it, and how to delete it. Your saved results live in your own Google Drive, never with us.">
+<title>Privacy policy | My Knee Score</title>
+<meta name="description" content="What happens to your information on mykneescore.com. Your answers and your score stay on your device.">
 <link rel="canonical" href="https://mykneescore.com/privacy.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="My Knee Score">
-<meta property="og:locale" content="en_GB">
-<meta property="og:title" content="Privacy | My Knee Score">
-<meta property="og:description" content="What My Knee Score keeps, where it keeps it, and how to delete it. Your saved results live in your own Google Drive, never with us.">
+<meta property="og:title" content="Privacy policy | My Knee Score">
+<meta property="og:description" content="What happens to your information on mykneescore.com. Your answers and your score stay on your device.">
 <meta property="og:url" content="https://mykneescore.com/privacy.html">
 <meta property="og:image" content="https://mykneescore.com/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="My Knee Score. Put a number on your knee.">
-<meta name="twitter:title" content="Privacy | My Knee Score">
-<meta name="twitter:description" content="What My Knee Score keeps, where it keeps it, and how to delete it. Your saved results live in your own Google Drive, never with us.">
-<meta name="twitter:image" content="https://mykneescore.com/og-image.png">
-<meta name="twitter:image:alt" content="My Knee Score. Put a number on your knee.">
 <meta name="twitter:card" content="summary_large_image">
-<link href="fonts/fonts.css" rel="stylesheet">
-<link href="css/pages.css" rel="stylesheet">
-<link href="css/contrast.css" rel="stylesheet">
-<link href="css/account.css" rel="stylesheet">
+<link href="assets/fonts/fonts.css" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #0e2b22;
+    --green-ink:  #16382d;
+    --green-soft: #23503f;
+    --sage:       #7c9284;
+    --gold:       #b58f47;
+    --gold-pale:  #e6d5ac;
+    --ivory:      #faf7ef;
+    --paper:      #f3efe3;
+    --text:       #22312a;
+    --line:       rgba(22, 56, 45, 0.16);
+    --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+    --body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+    /* Extended palette. Every colour used on the page is named here, so no
+       literal appears anywhere below. The RGB triplets exist so an alpha
+       variant does not need a second copy of the colour value. */
+    --white:            #fff;
+    --rust:             #8c4a2f;
+    --green-mist:       #a6c1b2;
+    --green-light:      #b6cdbf;
+    --bone:             #e9e2ce;
+    --bone-active:      #cfdbd0;
+    --bone-detail:      #c8cfc4;
+    --text-muted:       #45564c;
+    --text-muted-deep:  #3c4c43;
+    --text-soft:        #6b7a70;
+    --text-soft-deep:   #55665c;
+    --ivory-rgb:        250, 247, 239;
+    --gold-rgb:         181, 143, 71;
+    --gold-pale-rgb:    230, 213, 172;
+    --green-ink-rgb:    22, 56, 45;
+    --bone-rgb:         233, 226, 206;
+    --bone-active-rgb:  207, 219, 208;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+
+  body {
+    font-family: var(--body);
+    font-size: clamp(1.0rem, 0.95rem + 0.3vw, 1.125rem);
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--ivory);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  .wrap { width: min(1080px, 92%); margin-inline: auto; }
+
+  a { color: var(--green-ink); }
+  a:focus-visible, button:focus-visible, input:focus-visible + label {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  .eyebrow {
+    font-family: var(--body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  h1, h2, h3 { font-family: var(--display); font-weight: 500; line-height: 1.12; color: var(--green-ink); }
+  h1 { font-size: clamp(2.5rem, 1.8rem + 3.4vw, 4.4rem); letter-spacing: -0.01em; }
+  h2 { font-size: clamp(1.9rem, 1.5rem + 1.8vw, 2.9rem); }
+  h3 { font-size: clamp(1.3rem, 1.15rem + 0.7vw, 1.65rem); }
+
+  /* ---------- Header ---------- */
+  header {
+    background: var(--green-deep);
+    color: var(--ivory);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    border-bottom: 1px solid rgba(var(--gold-pale-rgb), 0.25);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 0;
+  }
+  .wordmark {
+    font-family: var(--body);
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: var(--ivory);
+    text-decoration: none;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+  }
+  .wordmark span { color: var(--gold-pale); }
+  .nav ul { display: flex; gap: clamp(0.9rem, 2.5vw, 2rem); list-style: none; }
+  .nav ul a {
+    color: var(--ivory);
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
+    transition: border-color 0.2s;
+  }
+  .nav ul a:hover { border-color: var(--gold); }
+  .nav .start-link {
+    color: var(--green-deep);
+    background: var(--gold-pale);
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    font-weight: 600;
+    border-bottom: none;
+  }
+  .nav .start-link:hover { background: var(--white); border-bottom: none; }
+  @media (max-width: 1100px) {
+    .wordmark { font-size: 1.35rem; }
+    .nav ul { gap: clamp(0.6rem, 1.6vw, 1.1rem); }
+    .nav ul a { font-size: 0.95rem; white-space: nowrap; }
+    .nav .start-link { padding: 0.4rem 0.85rem; }
+  }
+  /* Seven menu items: on narrower screens the least used make way, so the menu stays on one line. All are in the phone menu. */
+  @media (max-width: 1180px) {
+    .nav ul li:nth-child(1) { display: none; }
+  }
+  @media (max-width: 960px) {
+    .nav ul li:nth-child(4) { display: none; }
+  }
+  @media (max-width: 780px) {
+    .nav ul li:nth-child(5) { display: none; }
+  }
+  @media (max-width: 760px) {
+    .wordmark { font-size: 1.25rem; }
+    .nav ul { gap: 0.6rem; }
+    .nav ul a { font-size: 0.9rem; }
+  }
+  @media (max-width: 700px) {
+    .nav ul li:not(:last-child):not(.nav-adv) { display: none; }
+    .nav ul { gap: 0.9rem; }
+    .nav .nav-long { display: none; }
+  }
+  @media (max-width: 700px) {
+    .nav ul a { white-space: nowrap; }
+  }
+  @media (max-width: 440px) {
+    .nav { gap: 0.6rem; }
+    .wordmark { font-size: 1.25rem; }
+    .nav ul { gap: 0.7rem; }
+    .nav ul a { font-size: 0.95rem; }
+    .nav .start-link { padding: 0.4rem 0.75rem; }
+  }
+  @media (max-width: 350px) {
+    .wordmark { font-size: 1.1rem; }
+    .nav ul { gap: 0.5rem; }
+    .nav ul a { font-size: 0.88rem; }
+    .nav .start-link { padding: 0.35rem 0.6rem; }
+  }
+  .btn {
+    display: inline-block;
+    font-family: var(--body);
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    border-radius: 999px;
+    padding: 0.85rem 1.7rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.15s, background 0.2s;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-gold { background: var(--gold); color: var(--green-deep); }
+  .btn-gold:hover { background: var(--gold-pale); }
+  .btn-ghost { background: transparent; color: var(--ivory); border-color: rgba(var(--ivory-rgb), 0.45); }
+  .btn-ghost:hover { border-color: var(--gold-pale); color: var(--gold-pale); }
+  /* Disclaimer + footer */
+  .disclaimer {
+    background: var(--paper);
+    border-block: 1px solid var(--line);
+    padding: 2rem 0;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+  }
+  footer {
+    background: var(--green-deep);
+    color: rgba(var(--ivory-rgb), 0.75);
+    padding: 2.2rem 0;
+    font-size: 0.9rem;
+  }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; align-items: center; }
+  .foot-find { flex-basis: 100%; margin: 0; font-size: 0.9rem; }
+  .foot-version { flex-basis: 100%; margin: 0; font-size: 0.82rem; color: rgba(var(--ivory-rgb), 0.55); }
+  footer a { color: var(--gold-pale); text-decoration: none; display: inline-block; padding: 0.35rem 0; }
+  footer a:hover { text-decoration: underline; }
+
+  /* ---------- Anatomy page: additions only ---------- */
+  html { scroll-padding-top: 90px; }
+  .nav ul a[aria-current="page"] { border-color: var(--gold); }
+
+  /* Hero */
+  .a-hero { background: var(--paper); border-bottom: 1px solid var(--line); padding: clamp(2.6rem, 6vw, 4.4rem) 0; }
+  .a-hero .lede { max-width: 40em; margin-top: 1rem; color: var(--text-muted-deep); }
+  .a-hero h1 em { font-style: italic; color: var(--gold); }
+
+  /* Jump bar */
+  .jump { border-bottom: 1px solid var(--line); background: var(--ivory); }
+  .jump-inner { display: flex; flex-wrap: wrap; gap: 0.6rem; padding: 0.85rem 0; }
+  .jump a {
+    text-decoration: none;
+    font-size: 0.86rem;
+    font-weight: 600;
+    padding: 0.35rem 0.85rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--green-ink);
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .jump a:hover { background: var(--green-ink); color: var(--ivory); border-color: var(--green-ink); }
+
+  /* Section frame */
+  section.block { padding: clamp(2.6rem, 6vw, 4.2rem) 0; }
+  section.block + section.block { border-top: 1px solid var(--line); }
+  .block-head { max-width: 46em; margin-bottom: 2rem; }
+  .block-head p { margin-top: 0.7rem; color: var(--text-muted-deep); }
+
+  /* Diagram */
+  .map { background: var(--paper); }
+  .map-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: center;
+  }
+  .map-figure { background: var(--ivory); border: 1px solid var(--line); border-radius: 16px; padding: 1rem; }
+  .map-figure svg { width: 100%; height: auto; display: block; }
+  .map-note { font-size: 0.85rem; color: var(--text-soft-deep); margin-top: 0.6rem; text-align: center; }
+
+  .key { display: grid; gap: 0.5rem; }
+  .key h2 { margin-bottom: 0.4rem; }
+  .key > p { color: var(--text-muted-deep); margin-bottom: 0.7rem; }
+  .key-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    font-family: var(--body);
+    font-size: 0.95rem;
+    color: var(--text);
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .key-row:hover, .key-row.is-active { background: var(--ivory); border-color: var(--green-soft); }
+  .swatch { width: 14px; height: 14px; border-radius: 3px; flex: none; border: 1px solid var(--green-ink); }
+  .sw-bone { background: var(--bone); }
+  .sw-lig { background: var(--gold); }
+  .sw-cart { background: var(--sage); }
+  .key-row b { font-weight: 600; }
+  .key-row small { color: var(--text-soft-deep); font-size: 0.85rem; }
+
+  /* Cards */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.1rem; }
+  .card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--sage);
+    border-radius: 16px;
+    padding: 1.5rem 1.6rem;
+    scroll-margin-top: 100px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .card.is-active { border-left-color: var(--gold); box-shadow: 0 0 0 2px rgba(var(--gold-rgb), 0.35); }
+  .card .tag {
+    font-family: var(--body);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sage);
+  }
+  .card h3 { margin: 0.3rem 0 0.5rem; }
+  .card .role { font-size: 0.97rem; color: var(--text-muted-deep); }
+  .card .sub {
+    font-family: var(--body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin: 1.1rem 0 0.6rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+  }
+  .card ul { list-style: none; display: grid; gap: 0.5rem; }
+  .card li { position: relative; padding-left: 1.1rem; font-size: 0.95rem; }
+  .card li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .card li b { font-weight: 600; color: var(--green-ink); }
+
+  /* Red flags */
+  .flags { background: var(--green-deep); color: var(--ivory); }
+  .flags h2 { color: var(--gold-pale); }
+  .flags > .wrap > p { color: rgba(var(--ivory-rgb), 0.85); max-width: 44em; margin-top: 0.8rem; }
+  .flag-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; margin-top: 1.6rem; }
+  .flag-list li {
+    border: 1px solid rgba(var(--gold-pale-rgb), 0.3);
+    border-radius: 16px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.95rem;
+    color: rgba(var(--ivory-rgb), 0.9);
+  }
+
+  /* Closing call to action */
+  .a-cta { text-align: center; }
+  .a-cta p { max-width: 34em; margin: 0.8rem auto 1.6rem; color: var(--text-muted-deep); }
+
+  /* Diagram parts */
+  .anat [data-part] { cursor: pointer; }
+  .anat .bone { fill: var(--bone); stroke: var(--green-ink); stroke-width: 1.6; transition: fill 0.2s; }
+  .anat .lig { fill: none; stroke: var(--gold); stroke-width: 8; stroke-linecap: round; transition: stroke 0.2s, stroke-width 0.2s; }
+  .anat .cart { fill: var(--sage); stroke: var(--green-ink); stroke-width: 1.1; transition: fill 0.2s; }
+  .anat .patella { fill: rgba(var(--bone-rgb), 0.72); stroke: var(--green-ink); stroke-width: 1.6; transition: fill 0.2s; }
+  .anat .lead { stroke: rgba(var(--green-ink-rgb), 0.32); stroke-width: 1; }
+  .anat .bone-detail { fill: var(--bone-detail); stroke: var(--green-ink); stroke-width: 1; }
+  .anat .lbl { font-family: var(--body); font-size: 13px; font-weight: 600; fill: var(--text-muted-deep); transition: fill 0.2s; }
+  .anat [data-part]:hover .bone, .anat [data-part].is-active .bone { fill: var(--bone-active); }
+  .anat [data-part]:hover .patella, .anat [data-part].is-active .patella { fill: rgba(var(--bone-active-rgb), 0.85); }
+  .anat [data-part]:hover .lig, .anat [data-part].is-active .lig { stroke: var(--green-soft); stroke-width: 11; }
+  .anat [data-part]:hover .cart, .anat [data-part].is-active .cart { fill: var(--green-soft); }
+  .anat [data-part]:hover .lbl, .anat [data-part].is-active .lbl { fill: var(--green-ink); font-weight: 700; }
+
+  /* Responsive */
+  @media (max-width: 860px) {
+    .map-grid { grid-template-columns: 1fr; }
+    .map-figure { max-width: 420px; margin-inline: auto; }
+  }
+
+
+  /* ---- From index.html: section heads, score bands, tracking chart ---- */
+  .section-head { max-width: 42em; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .section-head p { margin-top: 0.9rem; color: var(--text-muted); }
+  /* Score bands */
+  .bands { display: grid; gap: 0.8rem; }
+  .band {
+    display: grid;
+    grid-template-columns: 110px 180px 1fr;
+    gap: 1.2rem;
+    align-items: center;
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1.1rem 1.4rem;
+  }
+  .band-range { font-family: var(--display); font-size: 1.7rem; font-weight: 600; color: var(--green-ink); }
+  .band-name { font-weight: 600; }
+  .band-name::before { content: ""; display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 0.55rem; }
+  .band.b1 .band-name::before { background: var(--green-soft); }
+  .band.b2 .band-name::before { background: var(--sage); }
+  .band.b3 .band-name::before { background: var(--gold); }
+  .band.b4 .band-name::before { background: var(--rust); }
+  .band p { font-size: 0.96rem; color: var(--text-muted); }
+  @media (max-width: 760px) {
+    .band { grid-template-columns: 1fr; gap: 0.3rem; }
+  }
+
+  /* Tracking */
+  .track { background: var(--green-deep); color: var(--ivory); }
+  .track h2, .track h3 { color: var(--ivory); }
+  .track .section-head p { color: rgba(var(--ivory-rgb), 0.8); }
+  .track-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  .chart {
+    background: var(--green-ink);
+    border: 1px solid rgba(var(--gold-pale-rgb), 0.3);
+    border-radius: 16px;
+    padding: 1.6rem;
+  }
+  .chart-title { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold-pale); margin-bottom: 1.2rem; }
+  .bars { display: flex; align-items: flex-end; gap: clamp(0.5rem, 2vw, 1rem); height: 190px; }
+  .bar { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; gap: 0.4rem; }
+  .bar i {
+    display: block;
+    background: linear-gradient(180deg, var(--green-mist), var(--green-soft));
+    border-radius: 6px 6px 2px 2px;
+    height: calc(var(--v) * 1%);
+  }
+  .bar b { font-family: var(--display); font-size: 1.1rem; color: var(--gold-pale); font-weight: 600; }
+  .bar span { font-size: 0.72rem; color: rgba(var(--ivory-rgb), 0.6); }
+  .track p.small { font-size: 0.9rem; color: rgba(var(--ivory-rgb), 0.6); margin-top: 1.2rem; }
+
+    @media (max-width: 860px) { .track-grid { grid-template-columns: 1fr; } }
+
+  /* ---- Page content: steps, notes, two column lists ---- */
+  .steps-list { list-style: none; display: grid; gap: 1rem; counter-reset: step; max-width: 46em; }
+  .steps-list li { position: relative; padding: 1.1rem 1.3rem 1.1rem 4rem; background: var(--white); border: 1px solid var(--line); border-radius: 14px; counter-increment: step; }
+  .steps-list li::before { content: counter(step); position: absolute; left: 1.1rem; top: 1rem; width: 2rem; height: 2rem; border-radius: 50%; background: var(--green-ink); color: var(--gold-pale); font-family: var(--display); font-weight: 600; font-size: 1.15rem; display: grid; place-items: center; }
+  .steps-list b { display: block; color: var(--green-ink); margin-bottom: 0.2rem; }
+  .steps-list p { color: var(--text-muted-deep); font-size: 0.97rem; }
+  .note-list { list-style: none; display: grid; gap: 0.7rem; max-width: 46em; margin-top: 1.4rem; }
+  .note-list li { padding-left: 1.6rem; position: relative; color: var(--text-muted-deep); }
+  .note-list li::before { content: ""; position: absolute; left: 0; top: 0.55rem; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+  .note-list b { color: var(--green-ink); }
+  .paper-bg { background: var(--paper); }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+  .note-list + .note-list { margin-top: 1.6rem; }
+  .tile { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 1.2rem 1.3rem; }
+  .tile h3 { font-family: var(--display); font-size: 1.35rem; color: var(--green-ink); margin-bottom: 0.5rem; }
+  .tile p, .tile li { color: var(--text-muted-deep); font-size: 0.96rem; }
+  .tile ul { padding-left: 1.1rem; display: grid; gap: 0.3rem; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; justify-content: center; }
+  .btn-ghost-dark { background: transparent; color: var(--green-ink); border-color: var(--green-ink); }
+  .btn-ghost-dark:hover { background: var(--green-ink); color: var(--ivory); }
+  .track .note-list li { color: rgba(var(--ivory-rgb), 0.85); }
+  .track .note-list b { color: var(--gold-pale); }
+
+
+  /* Menu stays on one line: links never wrap, and all six fit on wide screens */
+  .nav ul a { white-space: nowrap; }
+  @media (min-width: 1101px) {
+    .nav ul { gap: 1.4rem; }
+    .nav ul a { font-size: 1rem; }
+  }
+
+  /* Phone menu button: every page link in a dropdown */
+  .nav-toggle { display: none; }
+  @media (max-width: 700px) {
+    .nav { position: relative; }
+    .nav > nav { margin-left: auto; }
+    .nav ul li.nav-adv { display: none; }
+    .nav-toggle { display: inline-flex; flex-direction: column; justify-content: center; gap: 4px; width: 2.6rem; height: 2.4rem; padding: 0 0.62rem; background: transparent; border: 1px solid rgba(var(--gold-pale-rgb), 0.45); border-radius: 10px; cursor: pointer; flex: none; }
+    .nav-toggle span { display: block; height: 2px; background: var(--ivory); border-radius: 2px; }
+    .nav-toggle:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+    .nav.open ul { position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: stretch; gap: 0; background: var(--green-deep); border-top: 1px solid rgba(var(--gold-pale-rgb), 0.25); padding: 0.3rem 0 1rem; z-index: 30; }
+    .nav.open ul li { display: block !important; }
+    .nav.open ul a { display: block; padding: 0.85rem 0.2rem; font-size: 1.05rem; border-bottom: 1px solid rgba(var(--gold-pale-rgb), 0.15); }
+    .nav.open ul .nav-long { display: inline; }
+    .nav.open ul .start-link { margin-top: 0.9rem; text-align: center; border-bottom: none; }
+  }
+
+  /* Header spans the full screen: logo and Start the test sit in the corners */
+  header .wrap.nav { width: auto; max-width: none; margin-inline: 0; padding-inline: clamp(1rem, 3vw, 2.5rem); }
+  @media (max-width: 700px) {
+    header .nav.open ul { padding-inline: clamp(1rem, 3vw, 2.5rem); }
+  }
+  /* ---------- Legal pages: additions only ---------- */
+  .legal { padding: clamp(2.4rem, 6vw, 4rem) 0 clamp(3rem, 7vw, 5rem); }
+  .legal .wrap { max-width: 46em; }
+  .legal h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); margin: 2.6rem 0 0.8rem; scroll-margin-top: 90px; }
+  .legal h3 { font-family: var(--body); font-size: 1.05rem; font-weight: 700; color: var(--green-ink); margin: 1.4rem 0 0.4rem; }
+  .legal p, .legal li { font-size: 1.05rem; line-height: 1.65; }
+  .legal p { margin: 0 0 0.8rem; }
+  .legal ul { margin: 0 0 1rem; padding-left: 1.3rem; }
+  .legal li { margin-bottom: 0.35rem; }
+  .legal a { color: var(--green-ink); overflow-wrap: anywhere; }
+  .legal p, .legal li { overflow-wrap: break-word; }
+  .legal .table-scroll { overflow-x: auto; margin: 0 0 1.2rem; }
+  .legal table { border-collapse: collapse; width: 100%; min-width: 30em; font-size: 0.98rem; }
+  .legal th, .legal td { text-align: left; vertical-align: top; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); }
+  .legal th { font-weight: 700; color: var(--green-ink); border-bottom: 2px solid var(--green-ink); }
+  .legal mark.todo { background: var(--gold-pale); color: var(--green-deep); padding: 0 0.2em; border-radius: 3px; }
+</style>
 </head>
 <body>
 
@@ -47,105 +515,211 @@
         <li><a class="start-link" href="index.html#quiz">Start the test</a></li>
       </ul>
     </nav>
-    <a class="account" id="account" href="my-scores.html"><svg class="account-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span class="account-initial" id="accountInitial" hidden></span><span class="account-text" id="accountText">My area</span></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
   </div>
 </header>
-<script src="js/menu.js"></script>
+<script>
+  /* Phone menu button: opens a list of every page */
+  (function () {
+    var nav = document.querySelector(".nav"), btn = nav && nav.querySelector(".nav-toggle");
+    if (!btn) { return; }
+    function set(open) {
+      nav.classList.toggle("open", open);
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+      btn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    }
+    btn.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+    nav.querySelector("ul").addEventListener("click", function (e) { if (e.target.closest("a")) { set(false); } });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) { set(false); btn.focus(); }
+    });
+  })();
+</script>
 
 <main id="top">
-
   <section class="a-hero">
     <div class="wrap">
-      <p class="eyebrow">Privacy</p>
-      <h1>Your results stay in your own Google Drive.</h1>
-      <p class="lede">This site has no server of its own for your answers. The test runs in your browser. If you choose to save a result, it goes to your own Google Drive, and nowhere else.</p>
+      <h1>Privacy policy</h1>
     </div>
   </section>
-
-  <section class="block">
+  <section class="legal">
     <div class="wrap">
-      <div class="block-head">
-        <p class="eyebrow">What is kept, and where</p>
-        <h2>Only what you choose to save</h2>
-      </div>
-      <ul class="note-list">
-        <li><b>If you do not sign in,</b> nothing is saved. The PDF and the email are made on your device, as before.</li>
-        <li><b>If you save a result with Google,</b> it is added to a spreadsheet called "My Knee Score results" in your own Google Drive: one row per result, with an id, the date and time, the label "Short Knee Score" and your ten answers. Each answer is encrypted in your browser before it is saved, so someone who only sees or is sent the spreadsheet cannot read your answers.</li>
-        <li><b>Your profile, if you fill it in.</b> If you fill in your profile, it is saved to a further spreadsheet, "My Knee Score about you", in your own Google Drive, encrypted in your browser like your results. It is used only to show your scores in context on this site; none of it comes to us. It holds which knee, your year of birth, your sex and a note of up to 500 characters, each only if you give it, and one row: a change replaces it. The note is padded before it is encrypted, so its length does not show. Where that spreadsheet is, is kept in your Drive's hidden app data folder for this site as mykneescore.sheet.about.json. A profile saved before the note existed, in a spreadsheet called "My Knee Score profile" (mykneescore.sheet.profile.json), is copied into it once and that spreadsheet is then emptied; you can delete the empty one in Drive.</li>
-        <li><b>Scores typed in from a paper test, if you add any.</b> They are saved to a further spreadsheet, "My Knee Score paper scores", in your own Google Drive, encrypted in your browser: the date of the test, the score and an optional note, and no answers. Where it is, is kept in the hidden app data folder as mykneescore.sheet.paper.json. None of it comes to us.</li>
-        <li><b>My area</b> reads your saved results back from that spreadsheet, in your browser, after you sign in. It shows them to you on the page and keeps nothing.</li>
-        <li><b>The key for those answers</b> is kept in your Google Drive's hidden app data folder for this site. Google, and this site when you are signed in, can read it. Its file there is mykneescore-data-key.json, beside mykneescore-config.json (this site's settings). Your name and email address are never saved to Drive.</li>
-        <li><b>What Google is asked for:</b> your name, email address and profile picture, to show who is signed in; this site's hidden app data folder; and only the files this site makes in your Drive. It cannot see your other files.</li>
-        <li><b>Staying signed in.</b> After you sign in, this site keeps your sign-in, sealed with a key made in this browser that never leaves it, for up to an hour, so a reload, a move to another page of the site or a new tab needs no new sign-in. It is kept in this browser, so it survives closing the browser within that hour, and anyone using the same browser profile in that hour is signed in. On a shared computer, sign out when you finish: Sign out, in the menu under your name at the top right, removes it from this browser at once. Google itself withdraws the access it gave when that hour is up. Beside it, this site keeps a note in this browser of when that sign-in ends (mykneescore.signed-in-until: a time only, with no name, email or data), so its pages can show what they are doing at once instead of asking you to sign in again; Sign out removes it.</li>
-        <li><b>Request timings.</b> When My area loads your scores, this browser notes how long each request to Google took and when each loading step started (mykneescore.timings: hosts, paths with ids removed, and times, with no token, name, email, file name, answer or score), so slow loading can be looked into. It stays in this browser, is never sent anywhere and keeps only the latest 400 entries from the last seven days. Sign out removes it.</li>
-        <li><b>Debug mode.</b> Off unless you open a page with ?debug=on at the end of its address, and then on for that page only. A panel shows every call the page makes and your results after decryption, kept in the page's memory only, gone when you reload, with access tokens and keys masked, and never sent anywhere. Its Save button writes those calls and your results to a file on your device, in clear. Sign out empties the panel.</li>
-        <li><b>What is running now.</b> While this site waits for Google, a line under the message names the request running (for example "Read the rows") and how long it has taken; with debug mode on, the list of requests for that step shows too (kind of request, Google's address with ids removed, status and time). It is kept in the page's memory only, gone when you reload, never stored or sent anywhere, and holds no token, file content, answer or score.</li>
-        <li><b>No cookies, no advertising, no cross-site tracking, no visit counting.</b> The pages and scripts are served from this site, which is hosted on GitHub Pages: GitHub, as the host, sees each request (as any web host does), and we get no visitor logs from it. The home page, My area, Privacy and Terms use fonts served from this site. The other pages load their fonts from Google, so Google sees that request. Otherwise your browser contacts Google only when a page that offers sign-in loads Google's sign-in script, and when you sign in, save or read your saved results. None of this sends us anything about you.</li>
+      <p><strong>Version:</strong> 1.0<br><strong>Last updated:</strong> 30 December 2026<br><strong>Website:</strong> mykneescore.com</p>
+      <p>This policy explains what happens to your information when you use mykneescore.com. If you are under 18, you may want to read it with a parent or guardian (an adult responsible for you).</p>
+      <h2 id="the-short-version">The short version</h2>
+      <ul>
+      <li>When you use our tests, we do not collect your answers, your score, your name, your age or your email address.</li>
+      <li>The tests run inside your own browser (the app you use to view websites). Your answers stay on your device.</li>
+      <li>We do not use cookies (small files a website can save on your device).</li>
+      <li>We do not use analytics (tools that count or follow visitors), adverts or tracking.</li>
+      <li>You do not need an account.</li>
+      <li>One other company helps show you our pages. GitHub hosts the site (keeps its files and sends them to you). It receives your IP address (the number that identifies your internet connection) when a page loads.</li>
+      <li>If you email us, we receive your email. That is the only time we hold information about you.</li>
       </ul>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="wrap">
-      <div class="block-head">
-        <p class="eyebrow">Your choice</p>
-        <h2>How to delete it</h2>
-      </div>
-      <ol class="steps-list">
-        <li><b>Your results and profile</b><p>In My area: open a result in Your results, Edit, then Delete this result (a typed paper score too); Your profile, then Remove my profile (this empties the profile spreadsheet; the empty spreadsheet stays in your Drive). Or delete the "My Knee Score results", "My Knee Score about you" or "My Knee Score paper scores" spreadsheet in Google Drive, then empty Drive's bin.</p></li>
-        <li><b>The key</b><p>In Google Drive, open Settings, then Manage apps. Find the app Google showed when you signed in, open Options, and choose Delete hidden app data.</p></li>
-        <li><b>The access</b><p>In your Google Account, open Security, then your connections to third-party apps, and remove this site's access.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="wrap">
-      <div class="block-head">
-        <p class="eyebrow">What comes to us</p>
-        <h2>None of your health data</h2>
-      </div>
-      <ul class="note-list">
-        <li>This site has no server and no database of its own. It is a set of web pages that run in your browser. They talk to Google, only for your own sign-in and your own Drive.</li>
-        <li><b>Counting visits.</b> This site does not count visits.</li>
-        <li><b>Sharing.</b> This site does not share your data with anyone, including doctors. Any sharing would come only after a security review.</li>
-        <li><b>Who is behind it.</b> My Knee Score is run by SportsHealing Ltd.</li>
-        <li><b>Terms and contact.</b> <a href="terms.html">Terms of use</a>. Questions: <a href="mailto:sportshealingcalendar@gmail.com">sportshealingcalendar@gmail.com</a>.</li>
+      <h2 id="1-who-we-are">1. Who we are</h2>
+      <p class="clause" id="c1.1">1.1 mykneescore.com is run by Sports Healing Ltd ("we", "us", "our").</p>
+      <ul>
+      <li>Company number: 05540087</li>
+      <li>Registered office (our official address): Woodlands Grange, Woodlands Lane, Bradley Stoke, Bristol, BS32 4JY</li>
+      <li>Email for privacy questions: amirah@mykneescore.com</li>
+      <li>Registration number with the Information Commission (the UK privacy regulator, also called the ICO): ZA005873</li>
       </ul>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="wrap">
-      <div class="block-head">
-        <p class="eyebrow">Health data</p>
-        <h2>Special category data</h2>
-      </div>
-      <ul class="note-list">
-        <li>Information about your health is special category data under UK GDPR. Here it stays in your own Google account, under your control.</li>
-        <li>Everything on this site is information, not medical advice. A score is not a diagnosis and does not replace advice from a doctor or physiotherapist.</li>
-        <li>Your data stays in your own Google Drive.</li>
+      <p class="clause" id="c1.2">1.2 We are the controller (the organisation legally responsible) for the small amount of personal data (information about a living person who can be identified) described in this policy.</p>
+      <p class="clause" id="c1.3">1.3 We do not have a data protection officer (a person some organisations must appoint to oversee privacy). The law does not require us to have one. Send any privacy question to the email address above.</p>
+      <p class="clause" id="c1.4">1.4 The laws that apply are the UK General Data Protection Regulation (UK GDPR), the Data Protection Act 2018 and the Privacy and Electronic Communications Regulations 2003.</p>
+      <h2 id="2-what-we-do-not-collect">2. What we do not collect</h2>
+      <p class="clause" id="c2.1">2.1 We do not receive or keep any of these:</p>
+      <ul>
+      <li>your answers to any test</li>
+      <li>your score or your band</li>
+      <li>the name you type for your PDF report</li>
+      <li>your age or sex, if you choose to give them</li>
+      <li>your email address</li>
+      <li>your tick on the disclaimer</li>
+      <li>your past scores.</li>
       </ul>
+      <p class="clause" id="c2.2">2.2 We have no user accounts and no database of visitors.</p>
+      <p class="clause" id="c2.3">2.3 We cannot look up your score. We cannot send it to you again. Please keep your own copy.</p>
+      <h2 id="3-what-stays-on-your-device">3. What stays on your device</h2>
+      <p class="clause" id="c3.1">3.1 <strong>Your answers and score.</strong> The test is worked out inside your browser. Your answers and score are held on your device only while the page is open. They are gone when you close or reload the page.</p>
+      <p class="clause" id="c3.2">3.2 <strong>About you.</strong> Some tests ask your age and sex. Both are optional (you can skip them). They are shown on your result and your PDF. They are not sent to us.</p>
+      <p class="clause" id="c3.3">3.3 <strong>Your PDF report.</strong> The report is made inside your browser. You save it using your browser's own print or save tool. Nothing is uploaded to us. The name you type appears only on your copy.</p>
+      <p class="clause" id="c3.4">3.4 <strong>Health information.</strong> Answers about your knee are information about your health. The law gives health information extra protection. We do not receive it, so we do not hold any health information about you.</p>
+      <p class="clause" id="c3.5">3.5 <strong>Shared devices.</strong> If you use a shared or public device, close the page when you finish. Take care where you save your PDF. If you opened a personal link, clear the browser's history.</p>
+      <h2 id="4-what-our-hosting-company-receives-when-a-page-loads">4. What our hosting company receives when a page loads</h2>
+      <p class="clause" id="c4.1">4.1 A website cannot reach you unless your device asks for it. That request always carries some technical details.</p>
+      <p class="clause" id="c4.2">4.2 Our site is hosted by GitHub, Inc. (part of Microsoft), USA, through a service called GitHub Pages. When you open a page, GitHub receives your IP address, the page asked for, the date and time, and details of your browser and device. It uses them to send you the page and to keep its service secure.</p>
+      <p class="clause" id="c4.3">4.3 GitHub does not receive your answers, your score or anything you type.</p>
+      <p class="clause" id="c4.4">4.4 GitHub may keep a log (a record) of visits. We cannot see it. We have not asked GitHub to identify you.</p>
+      <p class="clause" id="c4.5">4.5 GitHub decides how long it keeps its records. Its privacy policy is at <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement</a></p>
+      <p class="clause" id="c4.6">4.6 Our fonts are stored on our own site. No font company receives your details.</p>
+      <p class="clause" id="c4.7">4.7 Our website address is looked after by Amazon Web Services (a service called Route 53). It tells the internet where our site lives. It does not receive your answers or score.</p>
+      <h2 id="5-our-lawful-basis">5. Our lawful basis</h2>
+      <p class="clause" id="c5.1">5.1 The law says we need a lawful basis (a legal reason) to use personal data. We chose our hosting company, so we are responsible for that choice.</p>
+      <p class="clause" id="c5.2">5.2 Our lawful basis is legitimate interests (a fair and sensible reason that does not override your rights). This is Article 6(1)(f) of the UK GDPR.</p>
+      <p class="clause" id="c5.3">5.3 Our reason is simple. A website has to be hosted to work at all. Your IP address is needed to send the page to you.</p>
+      <p class="clause" id="c5.4">5.4 You have the right to object (see clause 14).</p>
+      <p class="clause" id="c5.5">5.5 You do not have to give us any personal data to use the site. No law or contract requires it.</p>
+      <h2 id="6-information-sent-outside-the-uk">6. Information sent outside the UK</h2>
+      <p class="clause" id="c6.1">6.1 GitHub is based in the United States. Your IP address may be handled there or in other countries. If you email us, Google stores the email for us and may also handle it there.</p>
+      <p class="clause" id="c6.2">6.2 The UK government has decided that US companies on the "UK-US data bridge" list give enough protection for personal data. GitHub, Inc. and Google LLC are both on that list.</p>
+      <p class="clause" id="c6.3">6.3 You can ask us for more information about these protections. Email amirah@mykneescore.com.</p>
+      <h2 id="7-cookies-and-similar-technology">7. Cookies and similar technology</h2>
+      <p class="clause" id="c7.1">7.1 We do not use cookies.</p>
+      <p class="clause" id="c7.2">7.2 We do not save anything on your device. We do not read anything saved on your device.</p>
+      <p class="clause" id="c7.3">7.3 We do not use analytics, advertising, tracking pixels (hidden images that report visits) or fingerprinting (recognising your device from its settings).</p>
+      <p class="clause" id="c7.4">7.4 Your browser may keep its own copy of our pages and fonts so they load faster next time. This is called a cache. It is a normal part of how browsers work. We do not use it to recognise you.</p>
+      <p class="clause" id="c7.5">7.5 Because we do not use cookies, you will not see a cookie banner.</p>
+      <h2 id="8-email-me-a-copy">8. "Email me a copy"</h2>
+      <p class="clause" id="c8.1">8.1 This feature opens your own email app, with your results already written into a new email.</p>
+      <p class="clause" id="c8.2">8.2 You type an email address into the page. It is used only to start the email in your own app. It is then cleared from the page. It is not sent to us.</p>
+      <p class="clause" id="c8.3">8.3 You press Send from your own email account. We do not send the email. We do not receive a copy.</p>
+      <p class="clause" id="c8.4">8.4 Your email provider (for example Gmail or Outlook) handles the email under its own privacy policy.</p>
+      <p class="clause" id="c8.5">8.5 The email contains your score and your personal link. Send it only to an address you trust. Email is not always private.</p>
+      <h2 id="9-your-personal-link-and-tracking-progress">9. Your personal link and tracking progress</h2>
+      <p class="clause" id="c9.1">9.1 To help you compare scores over time, the site makes a personal link. The link itself holds the dates and scores of your earlier tests.</p>
+      <p class="clause" id="c9.2">9.2 This information sits in the last part of the link, after the # sign. Browsers do not send that part to us, to GitHub or to Google.</p>
+      <p class="clause" id="c9.3">9.3 We do not save the link. If you lose it, we cannot get it back.</p>
+      <p class="clause" id="c9.4">9.4 Anyone who has your link can see the dates and scores in it. Share it only with people you want to see them.</p>
+      <p class="clause" id="c9.5">9.5 If you save the link as a bookmark, or email it, it is stored wherever you put it. If you open the link, your browser's history may remember it too.</p>
+      <h2 id="10-links-to-other-websites">10. Links to other websites</h2>
+      <p class="clause" id="c10.1">10.1 The site links to other websites. These include doi.org and PubMed, and websites connected to us: mykneescan.com, kneelens.com, chinmaygupte.com and sportshealing.com. Our terms of service explain those connections.</p>
+      <p class="clause" id="c10.2">10.2 When you click a link, the other website receives your IP address, like any website you visit. Its own privacy policy then applies.</p>
+      <p class="clause" id="c10.3">10.3 Links to mykneescan.com and kneelens.com carry a short tag in the address. This is sometimes called a UTM tag. The tag says only that you came from mykneescore.com.</p>
+      <p class="clause" id="c10.4">10.4 The tag is the same on every link. It does not contain your score, your answers or your name. It does not show whether you took a test.</p>
+      <p class="clause" id="c10.5">10.5 If you would rather not pass on the tag, type the address into your browser yourself.</p>
+      <p class="clause" id="c10.6">10.6 mykneescan.com is run by MyKneeScan Ltd (company number 17320006). It is responsible for what it does with the tag and with anything you tell it.</p>
+      <h2 id="11-tests-shown-on-other-websites">11. Tests shown on other websites</h2>
+      <p class="clause" id="c11.1">11.1 Some connected websites show our tests in a frame (a window to our site inside their page).</p>
+      <p class="clause" id="c11.2">11.2 The test works the same way there. Your answers and score stay on your device. The website showing the test cannot read them.</p>
+      <p class="clause" id="c11.3">11.3 GitHub receives the same technical details as in clause 4. It can also see which website showed you the test.</p>
+      <p class="clause" id="c11.4">11.4 The other website's own privacy policy covers everything else on that website.</p>
+      <h2 id="12-children-and-young-people">12. Children and young people</h2>
+      <p class="clause" id="c12.1">12.1 The site can be used by people aged 11 and over. It has tests made for children and young people.</p>
+      <p class="clause" id="c12.2">12.2 We built the site so that it does not collect information from anyone, whatever their age. This is the main way we protect children.</p>
+      <p class="clause" id="c12.3">12.3 We do not:</p>
+      <ul>
+      <li>ask children to sign up or give contact details</li>
+      <li>show adverts based on who you are</li>
+      <li>build a profile of you (a picture of your habits or interests)</li>
+      <li>track where you are</li>
+      <li>use design tricks to make you share more.</li>
+      </ul>
+      <p class="clause" id="c12.4">12.4 The Children's code is the UK regulator's set of standards for online services that children are likely to use. We designed the site to meet it by not collecting children's information at all.</p>
+      <p class="clause" id="c12.5">12.5 We do not rely on consent (your permission) to use personal data, so we do not ask for a parent's consent. We still ask anyone under 18 to read the disclaimer with a parent or guardian before taking a test.</p>
+      <p class="clause" id="c12.6">12.6 If you are a child, you have the same privacy rights as an adult. A parent or guardian can help you use them.</p>
+      <h2 id="13-if-you-contact-us">13. If you contact us</h2>
+      <p class="clause" id="c13.1">13.1 If you email or write to us, we receive what you send. That usually means your name, your email address and your message.</p>
+      <p class="clause" id="c13.2">13.2 We use it only to reply, to deal with your question or complaint, and to keep a record of how we handled it.</p>
+      <p class="clause" id="c13.3">13.3 Our lawful basis is legitimate interests. We need to be able to answer people who contact us. Where you use one of your privacy rights or make a privacy complaint, our lawful basis is legal obligation (the law requires us to deal with it).</p>
+      <p class="clause" id="c13.4">13.4 Please do not send us health details. We cannot give medical advice by email. If you do send health details, we will use them only to reply, and then delete them as soon as we can.</p>
+      <p class="clause" id="c13.5">13.5 Our email is provided by Google (a service called Google Workspace). It stores our emails for us and acts only on our instructions.</p>
+      <p class="clause" id="c13.6">13.6 We keep emails, and records of privacy requests and complaints, for 3 years. Then we delete them.</p>
+      <p class="clause" id="c13.7">13.7 We do not sell your details. We do not add you to a mailing list.</p>
+      <h2 id="14-your-rights">14. Your rights</h2>
+      <p class="clause" id="c14.1">14.1 The law gives you these rights over your personal data:</p>
+      <ul>
+      <li><strong>Access.</strong> You can ask what we hold about you and get a copy.</li>
+      <li><strong>Correction.</strong> You can ask us to fix anything wrong.</li>
+      <li><strong>Deletion.</strong> You can ask us to delete it. Lawyers call this erasure.</li>
+      <li><strong>Restriction.</strong> You can ask us to stop using it for a time.</li>
+      <li><strong>Objection.</strong> You can object to our use of it where we rely on legitimate interests. We must then stop, unless we have a strong reason that overrides yours.</li>
+      <li><strong>Portability.</strong> In some cases you can ask for your data in a form you can pass to another organisation. This right does not apply to anything we do at present.</li>
+      <li><strong>Complaint.</strong> You can complain to us and to the regulator (see clause 15).</li>
+      </ul>
+      <p class="clause" id="c14.2">14.2 To use a right, email amirah@mykneescore.com. It is free.</p>
+      <p class="clause" id="c14.3">14.3 We will reply within one month. If your request is complicated, the law lets us take up to two more months. We will tell you if we need that time.</p>
+      <p class="clause" id="c14.4">14.4 We may need to check who you are before we act.</p>
+      <p class="clause" id="c14.5">14.5 Please remember that we do not hold your answers or score. In most cases the honest reply will be that we hold nothing about you, unless you have emailed us.</p>
+      <p class="clause" id="c14.6">14.6 For the records held by GitHub, you can also contact GitHub directly. Clause 4.5 has the link.</p>
+      <h2 id="15-how-to-complain">15. How to complain</h2>
+      <p class="clause" id="c15.1">15.1 <strong>To us first.</strong> If you think we have used your personal data wrongly, email amirah@mykneescore.com or write to Woodlands Grange, Woodlands Lane, Bradley Stoke, Bristol, BS32 4JY. Put "Data protection complaint" in the subject line.</p>
+      <p class="clause" id="c15.2">15.2 We will:</p>
+      <ul>
+      <li>tell you we have received your complaint within 30 days</li>
+      <li>look into it without undue delay (as quickly as we reasonably can)</li>
+      <li>keep you informed</li>
+      <li>tell you the outcome.</li>
+      </ul>
+      <p class="clause" id="c15.3">15.3 <strong>To the regulator.</strong> You also have the right to complain to the Information Commission (the ICO). It asks people to complain to the organisation first.</p>
+      <ul>
+      <li>Website: <a href="https://ico.org.uk/make-a-complaint">https://ico.org.uk/make-a-complaint</a></li>
+      <li>Helpline: 0303 123 1113</li>
+      <li>Post: Information Commission, 4th Floor, No. 3 Circle Square, 5 Hawkshaw Street, Manchester, M1 7BL</li>
+      </ul>
+      <p class="clause" id="c15.4">15.4 You can also ask a court to decide.</p>
+      <h2 id="16-automated-decisions">16. Automated decisions</h2>
+      <p class="clause" id="c16.1">16.1 Your score is worked out automatically from your answers, inside your own browser.</p>
+      <p class="clause" id="c16.2">16.2 We do not make any decision about you. We do not use your information for profiling (using data to judge or predict things about a person).</p>
+      <h2 id="17-how-long-information-is-kept">17. How long information is kept</h2>
+      <p class="clause" id="c17.1">17.1 Test answers and scores: we never hold them.</p>
+      <p class="clause" id="c17.2">17.2 Visit records at GitHub: GitHub sets its own period. We cannot see or delete these records.</p>
+      <p class="clause" id="c17.3">17.3 Emails you send us: see clause 13.6.</p>
+      <h2 id="18-security">18. Security</h2>
+      <p class="clause" id="c18.1">18.1 The safest information is information that is never collected. That is the main way we protect you.</p>
+      <p class="clause" id="c18.2">18.2 The site is sent to you over HTTPS (a secure, encrypted connection).</p>
+      <p class="clause" id="c18.3">18.3 Google stores our email and encrypts it (scrambles it so other people cannot read it).</p>
+      <p class="clause" id="c18.4">18.4 Your PDF, your emails and your personal link are in your hands. Please look after them.</p>
+      <h2 id="19-changes-to-this-policy">19. Changes to this policy</h2>
+      <p class="clause" id="c19.1">19.1 We will update this policy if the site changes. For example, we would update it before adding any tool that counts visitors.</p>
+      <p class="clause" id="c19.2">19.2 The version number and date at the top show when it last changed.</p>
+      <p class="clause" id="c19.3">19.3 We cannot email you about changes, because we do not hold your details. Please check this page from time to time.</p>
+      <h2 id="20-contact">20. Contact</h2>
+      <p class="clause" id="c20.1">20.1 Email: amirah@mykneescore.com</p>
+      <p class="clause" id="c20.2">20.2 Post: Sports Healing Ltd, Woodlands Grange, Woodlands Lane, Bradley Stoke, Bristol, BS32 4JY</p>
     </div>
   </section>
-
-  <div class="disclaimer">
-    <div class="wrap">
-      <strong>Important.</strong> These scores are for education and self-tracking. A score is not a diagnosis and does not replace advice from a doctor or physiotherapist.
-    </div>
-  </div>
-
 </main>
 
 <footer>
   <div class="wrap foot">
     <p>&copy; 2026 mykneescore.com</p>
     <p><a href="index.html#quiz">Take the test</a> &middot; <a href="track-progress.html#meaning">Score guide</a> &middot; <a href="advanced/index.html">Advanced scores</a> &middot; <a href="#top">Back to top</a></p>
-    <p class="foot-find">Our sites: <a href="https://mykneescan.com/?utm_source=mykneescore&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">mykneescan.com</a> &middot; <a href="https://kneelens.com/?utm_source=mykneescore&amp;utm_medium=referral&amp;utm_campaign=footer" target="_blank" rel="noopener">kneelens.com</a></p>
+    <p class="foot-find">Our sites: <a href="https://mykneescan.com/?utm_source=mykneescore&amp;utm_medium=referral&amp;utm_campaign=site" target="_blank" rel="noopener">mykneescan.com</a> &middot; <a href="https://kneelens.com/?utm_source=mykneescore&amp;utm_medium=referral&amp;utm_campaign=site" target="_blank" rel="noopener">kneelens.com</a></p>
     <p class="foot-find">Find me: <a href="https://chinmaygupte.com" target="_blank" rel="noopener">chinmaygupte.com</a> &middot; <a href="https://sportshealing.com" target="_blank" rel="noopener">sportshealing.com</a></p>
-    <p class="foot-version">Page updated 29 December 2026</p>
-    <p class="foot-find">Information, not medical advice. &middot; <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a> &middot; <a href="mailto:sportshealingcalendar@gmail.com">Contact us</a></p>
+    <p class="foot-find"><a href="terms.html">Terms of service</a> &middot; <a href="privacy.html">Privacy policy</a></p>
+    <p class="foot-find">Run by Sports Healing Ltd, registered in England and Wales. Company number 05540087. Registered office: Woodlands Grange, Woodlands Lane, Bradley Stoke, Bristol, BS32 4JY.</p>
+    <p class="foot-version">Page updated 30 December 2026</p>
   </div>
 </footer>
 

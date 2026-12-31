@@ -214,7 +214,7 @@
     });
     h += '<div class="rp-sec"><h2>What your score means</h2><p>' + esc(d.meaning) + '</p></div>';
     if (needsScan(d.score)) {
-      h += '<p class="rp-scan">' + SCAN_TEXT + ' <a href="' + SCAN_URL + '">mykneescan.com</a></p>';
+      h += '<p class="rp-scan">' + SCAN_TEXT + ' <a href="' + SCAN_URL + '">mykneescan.com</a>' + SCAN_AD + '</p>';
     }
     if (d.bars && d.bars.length) {
       h += '<div class="rp-sec"><h2>' + esc(d.barsTitle) + '</h2><div class="rp-bars">' + barRows(d.bars) + '</div></div>';
@@ -232,6 +232,7 @@
     h += '<div class="rp-sec rp-track"><h2>Track your progress</h2><p>Use the link below to take the ' + esc(S.acronym) + ' again in 2 to 4 weeks. Your next report will list these scores too.</p>' +
       '<table class="rp-table"><thead><tr><th>Date</th><th>Score</th><th>Notes</th></tr></thead><tbody>' +
       trackRows(d.score, when) + '</tbody></table></div>' +
+      window.MKSDisclaimer.reportHtml() +
       '<p class="rp-foot">Retake this score at <a href="' + esc(retakeLink(d.score, when, "")) + '">' + esc(url.replace(/^https?:\/\//, "")) + '</a>. ' +
       'The link carries your dates and scores, so your next report lists them too. ' +
       'This report was made on your device. Nothing you entered was saved or sent to us. ' +
@@ -277,15 +278,17 @@
   // Clinical review prompt for a poor score out of 100: under 60 where higher is
   // better, over 40 where lower is better (Norwich). Tegner and Marx are activity
   // levels on other scales and never show it.
-  var SCAN_URL = "https://mykneescan.com/?utm_source=mykneescore&utm_medium=referral&utm_campaign=result";
+  var SCAN_URL = "https://mykneescan.com/?utm_source=mykneescore&utm_medium=referral&utm_campaign=site";
   var SCAN_TEXT = "Consider a clinical review that may result in a knee scan.";
+  // Consumer law: say next to the link that the service is paid and connected to us
+  var SCAN_AD = ' <span class="scan-ad">mykneescan.com is a paid scan booking service run by a company connected to us. You do not have to use it. You can speak to your GP first.</span>';
   function needsScan(score) {
     if (S.scoringRange.max !== 100) return false;
     return S.scoringDirection === "higher_better" ? score < 60 : score > 40;
   }
   function scanHtml(score) {
     return needsScan(score) ? '<p class="scan-note">' + SCAN_TEXT +
-      ' <a href="' + SCAN_URL + '" target="_blank" rel="noopener">mykneescan.com</a></p>' : "";
+      ' <a href="' + SCAN_URL + '" target="_blank" rel="noopener">mykneescan.com</a>' + SCAN_AD + '</p>' : "";
   }
 
   var TOOL_KEY = [["good", "Excellent 85+, Good 70 to 84"], ["fair", "Fair: 60 to 69"], ["poor", "Poor 40 to 59, Very Poor under 40"]];
@@ -345,6 +348,8 @@
       document.body.classList.add("quiz-open");
       setQuizHash(true);
       reset();
+      // No test starts until the disclaimer is read and ticked (assets/disclaimer.js)
+      window.MKSDisclaimer.gate(app.querySelector(".q-stage > .wrap"));
     }
     function close() {
       if (embed) return;
@@ -725,6 +730,7 @@
   // ---------------------------------------------------------------
   function initSK11() {
     var root = document.getElementById("toolApp");
+    window.MKSDisclaimer.gate(root);
     var Q = E.SK11_QUESTIONS;
     var threshold = 8;
     var answers = {};
@@ -820,6 +826,7 @@
   // ---------------------------------------------------------------
   function initPK7() {
     var root = document.getElementById("toolApp");
+    window.MKSDisclaimer.gate(root);
     var D = E.PK7_DOMAINS;
     var threshold = 5;
     var answers = {};

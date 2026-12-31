@@ -85,6 +85,8 @@
       document.body.style.overflow = "hidden";
       setQuizHash(true);
       reset();
+      /* No test starts until the disclaimer is read and ticked (assets/disclaimer.js) */
+      window.MKSDisclaimer.gate(app.querySelector(".q-stage > .wrap"), function () { show(current); });
     }
     function close() {
       if (embed) { return; }
@@ -277,7 +279,7 @@
         '<p><span class="rp-dot rp-bg-fair"></span>Fair: 60 to 69</p>' +
         '<p><span class="rp-dot rp-bg-poor"></span>Pay attention: 0 to 59</p></div></div>' +
         '<div class="rp-sec"><h2>What your score means</h2><p>' + esc(r.band.advice) + '</p></div>' +
-        (r.score < 60 ? '<p class="rp-scan">Consider a clinical review that may result in a knee scan. <a href="https://mykneescan.com/?utm_source=mykneescore&utm_medium=referral&utm_campaign=result">mykneescan.com</a></p>' : '') +
+        (r.score < 60 ? '<p class="rp-scan">Consider a clinical review that may result in a knee scan. <a href="https://mykneescan.com/?utm_source=mykneescore&utm_medium=referral&utm_campaign=site">mykneescan.com</a> <span class="scan-ad">mykneescan.com is a paid scan booking service run by a company connected to us. You do not have to use it. You can speak to your GP first.</span></p>' : '') +
         '<div class="rp-sec"><h2>How your score breaks down (out of 100)</h2>' +
         r.perQ.map(function (q) {
           var ql = q.pct >= 70 ? "good" : q.pct >= 40 ? "fair" : "poor";
@@ -291,6 +293,7 @@
         '<div class="rp-sec rp-track"><h2>Track your progress</h2><p>Use the link below to take the test again in two to four weeks. Your next report will list these scores too.</p>' +
         '<table class="rp-table"><thead><tr><th>Date</th><th>Score</th><th>Notes</th></tr></thead><tbody>' +
         trackRows(r.score, r.when) + '</tbody></table></div>' +
+        window.MKSDisclaimer.reportHtml() +
         '<p class="rp-foot">Retake the test at <a href="' + esc(retakeLink(r.score, r.when, "quiz&")) + '">' + esc(url.replace(/^https?:\/\//, "")) + '</a>. ' +
         'The link carries your dates and scores, so your next report lists them too. ' +
         'This report was made on your device. Nothing you entered was saved or sent to us. ' +

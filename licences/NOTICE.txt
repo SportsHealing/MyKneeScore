@@ -7,15 +7,16 @@ https://creativecommons.org/licenses/by/4.0/
 
   Used unchanged:
     api/v0/v0.8/
-    js/*.mjs, apart from the two files listed below
+    js/*.mjs, apart from the files listed below
     js/menu.js, css/account.css, css/activity.css, css/contrast.css,
     css/debug.css, css/my-scores.css, css/pages.css
   Changed by SportsHealing:
     js/config.js        our address and Google client
     js/mks-store.mjs    sign-in is off inside another site's frame
     js/mks-debug.mjs    link to a page we do not have removed
+    js/mks-drive.mjs    moves to our disclaimer after the sign-in card
     css/signin.css      taken from css/home.css
-    my-scores.html, privacy.html, terms.html
+    my-scores.html
     index.html          sign-in card, save box, Options and account button
     tools/signin/       tests adapted to this repository
 
@@ -24,6 +25,6 @@ earlier styles, scripts and questions. This notice makes no claim that those
 parts belong to SovereignWebsite, and gives no licence to them.
 
 Fonts: Cormorant Garamond and Hanken Grotesk, SIL Open Font License 1.1
-(fonts/OFL-cormorantgaramond.txt, fonts/OFL-hankengrotesk.txt).
+(assets/fonts/OFL-cormorant-garamond.txt, assets/fonts/OFL-hanken-grotesk.txt).
 
 Everything else on this site is not openly licensed.
